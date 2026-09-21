@@ -1,111 +1,140 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --background: oklch(0.978 0.012 80);
+  --foreground: oklch(0.2 0.02 55);
+  --card: oklch(0.995 0.005 85);
+  --card-foreground: oklch(0.2 0.02 55);
+  --popover: oklch(0.995 0.005 85);
+  --popover-foreground: oklch(0.2 0.02 55);
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --primary: oklch(0.5 0.13 50);
+  --primary-hover: oklch(0.43 0.14 50);
+  --primary-foreground: oklch(0.99 0 0);
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --secondary: oklch(0.42 0.08 145);
+  --secondary-hover: oklch(0.36 0.09 145);
+  --secondary-foreground: oklch(0.99 0 0);
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  --tertiary: oklch(0.68 0.14 78);
+  --tertiary-hover: oklch(0.61 0.14 78);
+  --tertiary-foreground: oklch(0.18 0.03 60);
+
+  --accent: oklch(0.94 0.025 75);
+  --accent-hover: oklch(0.89 0.03 75);
+  --accent-foreground: oklch(0.2 0.02 55);
+
+  --muted: oklch(0.93 0.015 80);
+  --muted-foreground: oklch(0.48 0.025 60);
+
+  --border: oklch(0.88 0.015 75);
+  --input: oklch(0.88 0.015 75);
+  --ring: oklch(0.5 0.13 50);
+
+  --success: oklch(0.52 0.14 145);
+  --warning: oklch(0.72 0.15 75);
+  --destructive: oklch(0.5 0.18 28);
+
+  --radius: 0.625rem;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root.dark,
+.dark {
+  --background: oklch(0.16 0.012 65);
+  --foreground: oklch(0.95 0.01 80);
+  --card: oklch(0.2 0.015 65);
+  --card-foreground: oklch(0.95 0.01 80);
+  --popover: oklch(0.22 0.015 65);
+  --popover-foreground: oklch(0.95 0.01 80);
+
+  --primary: oklch(0.62 0.15 55);
+  --primary-hover: oklch(0.55 0.15 55);
+  --primary-foreground: oklch(0.12 0.01 60);
+
+  --secondary: oklch(0.38 0.06 145);
+  --secondary-hover: oklch(0.44 0.07 145);
+  --secondary-foreground: oklch(0.99 0 0);
+
+  --tertiary: oklch(0.74 0.14 78);
+  --tertiary-hover: oklch(0.68 0.14 78);
+  --tertiary-foreground: oklch(0.14 0.01 60);
+
+  --accent: oklch(0.25 0.02 60);
+  --accent-hover: oklch(0.3 0.025 60);
+  --accent-foreground: oklch(0.96 0.01 80);
+
+  --muted: oklch(0.22 0.012 65);
+  --muted-foreground: oklch(0.68 0.018 70);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.62 0.15 55);
+
+  --success: oklch(0.66 0.15 145);
+  --warning: oklch(0.76 0.15 75);
+  --destructive: oklch(0.62 0.18 28);
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-hover: var(--tertiary-hover);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+
+  --font-sans: 'Cabin', sans-serif;
+  --font-heading: 'Merriweather', serif;
+  --font-serif: 'Merriweather', serif;
+  --font-mono: 'Geist Mono', monospace;
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-3xl: var(--radius-3xl);
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
   }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }

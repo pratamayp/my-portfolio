@@ -1,122 +1,92 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState } from 'react';
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+  }, [isDark]);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="bg-background text-foreground flex min-h-screen flex-col items-center justify-center p-6 font-sans transition-colors duration-300 md:p-12">
+      <div className="w-full max-w-3xl space-y-8">
+        {/* Header */}
+        <div className="border-border flex items-center justify-between border-b pb-6">
+          <div>
+            <span className="text-muted-foreground font-mono text-xs tracking-widest uppercase">
+              Design System Showcase
+            </span>
+            <h1 className="font-heading text-foreground mt-1 text-3xl font-bold md:text-4xl">
+              Earth, Timber &amp; Botanical Woodcraft
+            </h1>
+          </div>
+          <button
+            onClick={() => setIsDark((prev) => !prev)}
+            type="button"
+            className="border-border bg-card text-card-foreground hover:border-primary/50 cursor-pointer rounded-lg border px-4 py-2 text-sm font-medium shadow-xs transition"
+          >
+            {isDark ? '☀️ Light Mode' : '🌙 Dark Mode'}
+          </button>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
+        {/* Bento Card */}
+        <div className="bg-card text-card-foreground border-border/80 hover:border-primary/40 space-y-6 rounded-2xl border p-6 shadow-xs transition-colors duration-300 md:p-8">
+          <div>
+            <h2 className="font-heading text-2xl font-bold">
+              Organic Systems Architecture
+            </h2>
+            <p className="text-muted-foreground mt-2 text-sm leading-relaxed md:text-base">
+              Pairing literary serifs (
+              <span className="font-heading text-foreground font-semibold">
+                Merriweather
+              </span>
+              ) for bold project narratives with humanistic sans (
+              <span className="text-foreground font-sans font-semibold">
+                Cabin
+              </span>
+              ) for clean interface typography, and{' '}
+              <span className="text-primary font-mono font-semibold">
+                Geist Mono
+              </span>{' '}
+              for developer code tokens.
+            </p>
+          </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          {/* Badges / Micro-patterns */}
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="bg-secondary/15 text-secondary border-secondary/25 rounded-full border px-2.5 py-1 font-mono text-xs dark:text-emerald-400">
+              Pine Moss Tag
+            </span>
+            <span className="bg-tertiary/15 text-tertiary border-tertiary/25 rounded-full border px-2.5 py-1 font-mono text-xs dark:text-amber-300">
+              Ochre Clay Badge
+            </span>
+            <span className="bg-accent text-accent-foreground border-border rounded-full border px-2.5 py-1 font-mono text-xs">
+              Birch Shaving Accent
+            </span>
+          </div>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+          {/* Buttons */}
+          <div className="flex flex-wrap gap-3 pt-2">
+            <button
+              type="button"
+              className="bg-primary text-primary-foreground hover:bg-primary-hover cursor-pointer rounded-lg px-5 py-2.5 text-sm font-medium shadow-xs transition-all active:scale-[0.98]"
+            >
+              Primary Woodcraft Button
+            </button>
+            <button
+              type="button"
+              className="bg-muted text-foreground hover:bg-accent border-border cursor-pointer rounded-lg border px-5 py-2.5 text-sm font-medium transition"
+            >
+              Secondary Action
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
-
-export default App
