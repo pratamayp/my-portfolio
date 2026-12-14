@@ -326,6 +326,7 @@ function useInteractiveParallax(reducedMotion: boolean): {
   parallaxY: MotionValue<number>;
   scrollTranslateY: MotionValue<number>;
   scrollScale: MotionValue<number>;
+  scrollRotate: MotionValue<number>;
 } {
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -333,7 +334,7 @@ function useInteractiveParallax(reducedMotion: boolean): {
   const smoothX = useSpring(pointerX, SPRING_PARALLAX);
   const smoothY = useSpring(pointerY, SPRING_PARALLAX);
 
-  const { scrollY } = useScroll();
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     if (reducedMotion || typeof window === 'undefined') return;
@@ -364,14 +365,16 @@ function useInteractiveParallax(reducedMotion: boolean): {
 
   const parallaxX = useTransform(smoothX, [-1, 1], [-18, 18]);
   const parallaxY = useTransform(smoothY, [-1, 1], [-12, 12]);
-  const scrollTranslateY = useTransform(scrollY, [0, 1200], [0, -48]);
-  const scrollScale = useTransform(scrollY, [0, 1200], [1, 1.035]);
+  const scrollTranslateY = useTransform(scrollYProgress, [0, 1], [16, -64]);
+  const scrollScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
+  const scrollRotate = useTransform(scrollYProgress, [0, 1], [0, 1.8]);
 
   return {
     parallaxX,
     parallaxY,
     scrollTranslateY,
     scrollScale,
+    scrollRotate,
   };
 }
 
@@ -384,7 +387,7 @@ export function PortfolioAmbientBackground({
   className,
 }: PortfolioAmbientBackgroundProps) {
   const prefersReducedMotion = useReducedMotion() ?? false;
-  const { parallaxX, parallaxY, scrollTranslateY, scrollScale } =
+  const { parallaxX, parallaxY, scrollTranslateY, scrollScale, scrollRotate } =
     useInteractiveParallax(prefersReducedMotion);
 
   return (
@@ -399,9 +402,9 @@ export function PortfolioAmbientBackground({
         style={
           prefersReducedMotion
             ? undefined
-            : { y: scrollTranslateY, scale: scrollScale }
+            : { y: scrollTranslateY, scale: scrollScale, rotate: scrollRotate }
         }
-        className="absolute -inset-8"
+        className="absolute -inset-20"
       >
         <motion.svg
           viewBox="0 0 1440 1000"
