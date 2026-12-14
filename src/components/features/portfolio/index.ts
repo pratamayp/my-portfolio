@@ -1,3 +1,4 @@
+export { ContactSection } from './contact-section';
 export {
   ExperienceTimelineItem,
   type ExperienceTimelineItemProps,

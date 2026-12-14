@@ -5,6 +5,7 @@ export const SITE_PROFILE: SiteProfile = {
   role: 'Frontend Engineer',
   tagline:
     'Frontend Engineer crafting clean code and seamless interfaces across web, mobile, and desktop.',
+  email: 'hello@pratamayp.dev',
   githubUrl: 'https://github.com/pratamayp/',
   resumeUrl: '#',
   socials: [

@@ -8,6 +8,8 @@ export interface SiteProfile {
   name: string;
   role: string;
   tagline: string;
+  email: string;
+  location?: string;
   githubUrl: string;
   resumeUrl: string;
   socials: readonly SocialLink[];
