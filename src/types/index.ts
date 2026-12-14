@@ -12,4 +12,7 @@ export type {
   ProjectPlatform,
   SiteProfile,
   SocialLink,
+  TechCategory,
+  TechPlatform,
+  TechStackItem,
 } from './portfolio';

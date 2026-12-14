@@ -37,6 +37,13 @@ export const PORTFOLIO_SECTIONS: readonly PortfolioSectionMeta[] = [
       'Case studies and production systems (ready for Supabase data integration).',
   },
   {
+    id: 'stack',
+    eyebrow: 'Capabilities',
+    title: 'Tech Stack',
+    description:
+      'Tools, frameworks, and design systems used across web, mobile, and desktop.',
+  },
+  {
     id: 'contact',
     eyebrow: 'Get in Touch',
     title: 'Contact',

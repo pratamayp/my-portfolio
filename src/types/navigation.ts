@@ -1,5 +1,5 @@
 export type SectionId =
-  'hero' | 'about' | 'experience' | 'projects' | 'contact';
+  'hero' | 'about' | 'experience' | 'projects' | 'stack' | 'contact';
 
 export interface NavItem {
   id: SectionId;

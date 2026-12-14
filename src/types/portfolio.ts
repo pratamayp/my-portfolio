@@ -51,3 +51,18 @@ export interface ExperienceItem {
   highlights: readonly string[];
   tags?: readonly string[];
 }
+
+export type TechPlatform = 'Web' | 'Mobile' | 'Desktop' | 'Tooling';
+
+export type TechCategory =
+  'Core' | 'Styling & Motion' | 'State & Data' | 'Build & Design';
+
+export interface TechStackItem {
+  id: string;
+  name: string;
+  role: string;
+  iconUrl?: string;
+  platforms: readonly TechPlatform[];
+  category: TechCategory;
+  featured?: boolean;
+}

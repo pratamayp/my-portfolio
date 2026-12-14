@@ -1,0 +1,122 @@
+import type { TechStackItem } from '@/types';
+
+/**
+ * Curated cross-platform technology stack across web, mobile, desktop, and tooling.
+ */
+export const TECH_STACK_ITEMS: readonly TechStackItem[] = [
+  {
+    id: 'typescript',
+    name: 'TypeScript',
+    role: 'Type Safety',
+    platforms: ['Web', 'Mobile', 'Desktop', 'Tooling'],
+    category: 'Core',
+    featured: true,
+  },
+  {
+    id: 'react',
+    name: 'React 19',
+    role: 'UI Engine',
+    platforms: ['Web', 'Mobile', 'Desktop'],
+    category: 'Core',
+    featured: true,
+  },
+  {
+    id: 'nextjs',
+    name: 'Next.js',
+    role: 'Full-Stack Web',
+    platforms: ['Web'],
+    category: 'Core',
+  },
+  {
+    id: 'react-native',
+    name: 'React Native',
+    role: 'Native Mobile',
+    platforms: ['Mobile'],
+    category: 'Core',
+  },
+  {
+    id: 'electron',
+    name: 'Electron',
+    role: 'Desktop Shell',
+    platforms: ['Desktop'],
+    category: 'Core',
+  },
+  {
+    id: 'tailwind',
+    name: 'Tailwind CSS',
+    role: 'Design Tokens',
+    platforms: ['Web', 'Desktop'],
+    category: 'Styling & Motion',
+    featured: true,
+  },
+  {
+    id: 'motion',
+    name: 'Motion',
+    role: 'Fluid Physics',
+    platforms: ['Web', 'Desktop'],
+    category: 'Styling & Motion',
+  },
+  {
+    id: 'shadcn',
+    name: 'shadcn/ui',
+    role: 'UI Primitives',
+    platforms: ['Web', 'Desktop'],
+    category: 'Styling & Motion',
+  },
+  {
+    id: 'reanimated',
+    name: 'Reanimated',
+    role: 'Mobile Gestures',
+    platforms: ['Mobile'],
+    category: 'Styling & Motion',
+  },
+  {
+    id: 'tanstack-query',
+    name: 'TanStack Query',
+    role: 'Async State',
+    platforms: ['Web', 'Mobile', 'Desktop'],
+    category: 'State & Data',
+  },
+  {
+    id: 'supabase',
+    name: 'Supabase',
+    role: 'Postgres & Auth',
+    platforms: ['Web', 'Mobile', 'Desktop'],
+    category: 'State & Data',
+  },
+  {
+    id: 'sqlite',
+    name: 'SQLite',
+    role: 'Local-First DB',
+    platforms: ['Mobile', 'Desktop'],
+    category: 'State & Data',
+  },
+  {
+    id: 'vite',
+    name: 'Vite',
+    role: 'Build & HMR',
+    platforms: ['Web', 'Desktop', 'Tooling'],
+    category: 'Build & Design',
+  },
+  {
+    id: 'pnpm',
+    name: 'pnpm',
+    role: 'Workspaces',
+    platforms: ['Tooling'],
+    category: 'Build & Design',
+  },
+  {
+    id: 'eslint-prettier',
+    name: 'ESLint & Prettier',
+    role: 'Code Quality',
+    platforms: ['Tooling'],
+    category: 'Build & Design',
+  },
+  {
+    id: 'figma',
+    name: 'Figma',
+    role: 'Design Craft',
+    platforms: ['Web', 'Mobile', 'Desktop', 'Tooling'],
+    category: 'Build & Design',
+  },
+] as const;
