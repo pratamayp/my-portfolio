@@ -2,6 +2,7 @@ import {
   FeaturedProjectsSection,
   HeroSection,
   PortfolioAmbientBackground,
+  WorkExperienceSection,
 } from '@/components/features/portfolio';
 import { MainLayout } from '@/components/templates';
 
@@ -11,6 +12,7 @@ export default function HomePage() {
       <PortfolioAmbientBackground />
       <HeroSection />
       <FeaturedProjectsSection />
+      <WorkExperienceSection />
     </MainLayout>
   );
 }

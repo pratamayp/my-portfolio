@@ -35,11 +35,19 @@ export interface ProjectItem {
   featured?: boolean;
 }
 
+export type EmploymentType =
+  'Full-time' | 'Contract' | 'Part-time' | 'Freelance';
+
 export interface ExperienceItem {
   id: string;
   role: string;
   company: string;
+  companyUrl?: string;
+  location?: string;
+  employmentType?: EmploymentType;
   period: string;
+  isCurrent?: boolean;
   summary: string;
   highlights: readonly string[];
+  tags?: readonly string[];
 }

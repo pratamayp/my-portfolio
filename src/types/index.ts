@@ -5,6 +5,7 @@ export type {
   SectionId,
 } from './navigation';
 export type {
+  EmploymentType,
   ExperienceItem,
   HeroContent,
   ProjectItem,

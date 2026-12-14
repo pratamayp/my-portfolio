@@ -1,3 +1,7 @@
+export {
+  ExperienceTimelineItem,
+  type ExperienceTimelineItemProps,
+} from './experience-timeline-item';
 export { FeaturedProjectsSection } from './featured-projects-section';
 export {
   HeroDynamicDescription,
@@ -14,3 +18,4 @@ export {
   type PortfolioSectionSlotProps,
 } from './portfolio-section-slot';
 export { ProjectCard, type ProjectCardProps } from './project-card';
+export { WorkExperienceSection } from './work-experience-section';

@@ -5,6 +5,7 @@ import {
   PORTFOLIO_NAV_ITEMS,
   PORTFOLIO_SECTIONS,
   SITE_PROFILE,
+  WORK_EXPERIENCES,
 } from '@/data';
 import type {
   ExperienceItem,
@@ -28,6 +29,7 @@ export interface PortfolioRepository {
   getSectionMetas: () => readonly PortfolioSectionMeta[];
   getLabExperiments: () => readonly LabExperimentMeta[];
   getFeaturedProjects: () => readonly ProjectItem[];
+  getExperienceList: () => readonly ExperienceItem[];
   getProjects: () => Promise<readonly ProjectItem[]>;
   getExperiences: () => Promise<readonly ExperienceItem[]>;
 }
@@ -40,6 +42,7 @@ export const portfolioService: PortfolioRepository = {
   getLabExperiments: () => LAB_EXPERIMENTS,
   getFeaturedProjects: () =>
     FEATURED_PROJECTS.filter((project) => project.featured !== false),
+  getExperienceList: () => WORK_EXPERIENCES,
   getProjects: async () => FEATURED_PROJECTS,
-  getExperiences: async () => [],
+  getExperiences: async () => WORK_EXPERIENCES,
 };

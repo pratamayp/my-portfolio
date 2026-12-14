@@ -1,3 +1,4 @@
+export { WORK_EXPERIENCES } from './experiences';
 export {
   LAB_EXPERIMENTS,
   PORTFOLIO_NAV_ITEMS,
