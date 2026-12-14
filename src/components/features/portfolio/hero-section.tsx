@@ -90,40 +90,6 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden px-6 py-20 md:px-12"
     >
-      {!prefersReducedMotion && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center justify-center"
-        >
-          <motion.div
-            animate={{
-              x: [-24, 24, -24],
-              y: [-16, 16, -16],
-              scale: [1, 1.08, 1],
-            }}
-            transition={{
-              duration: 14,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-            className="bg-primary/10 dark:bg-primary/5 size-104 rounded-full blur-3xl md:size-136"
-          />
-          <motion.div
-            animate={{
-              x: [28, -28, 28],
-              y: [18, -18, 18],
-              scale: [1.06, 0.96, 1.06],
-            }}
-            transition={{
-              duration: 18,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-            className="bg-tertiary/10 dark:bg-tertiary/4 absolute size-80 rounded-full blur-3xl md:size-104"
-          />
-        </div>
-      )}
-
       <motion.div
         style={{ y: scrollY, opacity: scrollOpacity }}
         className="relative z-10 w-full max-w-4xl"
