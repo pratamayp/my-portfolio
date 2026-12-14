@@ -3,7 +3,7 @@
 > **Theme Name:** Earth, Timber & Botanical Woodcraft Design System  
 > **Aesthetic Archetype:** Organic Systems Architecture / Software Craftsmanship (Nature • Tanah • Wood)  
 > **Color Space:** OKLCH (Perceptually Uniform Gamut)  
-> **Framework Compatibility:** Astro 7 + Tailwind CSS v4 + GSAP
+> **Framework Compatibility:** React 19 + Vite 8 + Tailwind CSS v4 + Motion + shadcn/ui
 
 ---
 
@@ -22,7 +22,7 @@ This design system is tailored for a **Software Developer Portfolio** who views 
 
 ## 2. Color System & OKLCH Tokens
 
-All core theme variables are defined in [`src/styles/global.css`](../src/styles/global.css) using the modern **OKLCH** color space.
+All core theme variables are defined in [`src/index.css`](../src/index.css) using the modern **OKLCH** color space.
 
 ### 2.1 Base Colors
 
@@ -88,7 +88,7 @@ Defined as relative multipliers of base `--radius: 0.625rem` (10px):
 
 ## 3. Typography Stack
 
-Loaded via `@fontsource/*` in [`src/layouts/Layout.astro`](../src/layouts/Layout.astro):
+Loaded via `@fontsource/*` in [`src/main.tsx`](../src/main.tsx) and styled in [`src/index.css`](../src/index.css):
 
 - **Headings (`font-heading` / `font-serif`): `Merriweather`** (300, 400, 700, 900)
 - **Body & UI Controls (`font-sans`): `Cabin`** (400, 500, 600, 700)
