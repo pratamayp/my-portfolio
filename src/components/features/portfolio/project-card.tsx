@@ -1,0 +1,262 @@
+import { useEffect, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+
+import { GitHubIcon } from '@/components/atoms';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib';
+import type { ProjectItem } from '@/types';
+
+const EASE_GLYPH: [number, number, number, number] = [0.32, 0.72, 0, 1];
+
+export interface ProjectCardProps {
+  project: ProjectItem;
+  index: number;
+  isLead?: boolean;
+  isNarrow?: boolean;
+  className?: string;
+}
+
+/**
+ * Tactile double-bezel project card with a full-bleed cover image at rest.
+ * On hover or keyboard focus, the cover smoothly shrinks to ~58% height
+ * to reveal the title, description, role, and tech stack below.
+ */
+export function ProjectCard({
+  project,
+  index,
+  isLead = false,
+  isNarrow = false,
+  className,
+}: ProjectCardProps) {
+  const prefersReducedMotion = useReducedMotion() ?? false;
+  const [isActive, setIsActive] = useState(false);
+  const [isTouchOnly, setIsTouchOnly] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const media = window.matchMedia('(hover: none)');
+    const sync = () => setIsTouchOnly(media.matches);
+    sync();
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
+  }, []);
+
+  const isRevealed = isActive || isTouchOnly || !project.imageUrl;
+  const hasLiveUrl = Boolean(project.liveUrl && project.liveUrl !== '#');
+  const hasRepoUrl = Boolean(project.repoUrl && project.repoUrl !== '#');
+  const hasLinks = hasLiveUrl || hasRepoUrl;
+  const metaParts = [project.platform, project.year].filter(Boolean);
+
+  const transition = prefersReducedMotion
+    ? { duration: 0 }
+    : { duration: 0.55, ease: EASE_GLYPH };
+
+  return (
+    <motion.article
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{
+        duration: 0.6,
+        delay: prefersReducedMotion ? 0 : index * 0.08,
+        ease: EASE_GLYPH,
+      }}
+      tabIndex={0}
+      aria-label={`${project.title} project card`}
+      onMouseEnter={() => setIsActive(true)}
+      onMouseLeave={() => setIsActive(false)}
+      onFocus={() => setIsActive(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setIsActive(false);
+        }
+      }}
+      onClick={() => {
+        if (isTouchOnly) {
+          setIsActive((prev) => !prev);
+        }
+      }}
+      className={cn(
+        'group border-border/80 bg-accent/45 hover:border-primary/40 focus-visible:ring-ring/50 dark:bg-accent/25 rounded-3xl border p-1.5 transition-colors duration-300 focus-visible:ring-3 focus-visible:outline-none sm:p-2',
+        className
+      )}
+    >
+      <div className="border-border/60 bg-card text-card-foreground relative flex h-[430px] flex-col overflow-hidden rounded-[calc(1.5rem-0.375rem)] border shadow-[inset_0_1px_0_oklch(1_0_0/0.55)] md:h-[460px] dark:shadow-[inset_0_1px_0_oklch(1_0_0/0.06)]">
+        {/* Cover image: occupies 100% at rest and shrinks smoothly to ~58% on hover */}
+        <motion.div
+          initial={false}
+          animate={{ height: isRevealed ? '58%' : '100%' }}
+          transition={transition}
+          className="bg-muted/40 relative w-full shrink-0 overflow-hidden"
+        >
+          {project.imageUrl && (
+            <motion.img
+              src={project.imageUrl}
+              alt={`${project.title} cover`}
+              loading="lazy"
+              initial={false}
+              animate={{ scale: isRevealed ? 1.03 : 1 }}
+              transition={transition}
+              className="h-full w-full object-cover"
+            />
+          )}
+
+          <motion.div
+            aria-hidden="true"
+            initial={false}
+            animate={{ opacity: isRevealed ? 0 : 1 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.35, ease: EASE_GLYPH }
+            }
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent"
+          />
+
+          <motion.div
+            aria-hidden={isRevealed}
+            initial={false}
+            animate={{
+              opacity: isRevealed ? 0 : 1,
+              y: isRevealed ? 10 : 0,
+            }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.3, ease: EASE_GLYPH }
+            }
+            className="pointer-events-none absolute inset-x-5 bottom-5 flex flex-col gap-1 md:inset-x-6 md:bottom-6"
+          >
+            <h3 className="font-heading text-xl leading-snug font-bold tracking-tight text-white drop-shadow-xs md:text-2xl">
+              {project.title}
+            </h3>
+            {project.role && (
+              <p className="font-mono text-xs text-white/75">{project.role}</p>
+            )}
+          </motion.div>
+
+          <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+            {metaParts.length > 0 ? (
+              <div className="border-border/60 bg-card/85 text-card-foreground inline-flex items-center rounded-full border px-3 py-1 font-sans text-xs font-medium tracking-wide shadow-xs backdrop-blur-xs">
+                <span>{metaParts.join(' · ')}</span>
+              </div>
+            ) : (
+              <span />
+            )}
+
+            {isLead && (
+              <span className="border-tertiary/30 bg-card/85 text-tertiary rounded-full border px-3 py-1 font-sans text-xs font-semibold tracking-wide shadow-xs backdrop-blur-xs dark:text-amber-300">
+                Flagship
+              </span>
+            )}
+          </div>
+        </motion.div>
+
+        {/* Details panel: revealed smoothly in the lower ~42% */}
+        <motion.div
+          initial={false}
+          animate={{
+            opacity: isRevealed ? 1 : 0,
+            y: isRevealed ? 0 : 14,
+          }}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : {
+                  duration: 0.42,
+                  delay: isRevealed ? 0.08 : 0,
+                  ease: EASE_GLYPH,
+                }
+          }
+          aria-hidden={!isRevealed}
+          className="border-border/50 flex min-h-0 flex-1 flex-col justify-between gap-3 border-t p-5 md:px-6 md:py-5"
+        >
+          <div className="flex flex-col gap-1.5">
+            <div
+              className={cn(
+                'flex flex-col gap-0.5',
+                !isNarrow &&
+                  'sm:flex-row sm:items-baseline sm:justify-between sm:gap-3'
+              )}
+            >
+              <h3 className="font-heading text-foreground text-lg leading-snug font-bold tracking-tight md:text-xl">
+                {project.title}
+              </h3>
+              {project.role && (
+                <span className="text-muted-foreground shrink-0 font-mono text-[11px]">
+                  {project.role}
+                </span>
+              )}
+            </div>
+
+            <p className="text-muted-foreground line-clamp-2 font-sans text-sm leading-relaxed">
+              {project.summary}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <ul
+              aria-label={`${project.title} technologies`}
+              className="flex flex-wrap gap-1.5"
+            >
+              {project.tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="bg-secondary/15 text-secondary border-secondary/25 rounded-full border px-2.5 py-0.5 font-mono text-[11px] dark:text-emerald-400"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+
+            {hasLinks && (
+              <div className="flex items-center gap-2">
+                {hasRepoUrl && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    nativeButton={false}
+                    render={
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.title} source code on GitHub`}
+                      />
+                    }
+                  >
+                    <GitHubIcon data-icon="inline-start" aria-hidden="true" />
+                    <span>Code</span>
+                  </Button>
+                )}
+                {hasLiveUrl && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    nativeButton={false}
+                    className="group/link"
+                    render={
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      />
+                    }
+                  >
+                    <span>Visit</span>
+                    <ArrowUpRight
+                      data-icon="inline-end"
+                      className="transition-transform duration-150 ease-out group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </Button>
+                )}
+              </div>
+            )}
+          </div>
+        </motion.div>
+      </div>
+    </motion.article>
+  );
+}

@@ -1,4 +1,5 @@
 import {
+  FEATURED_PROJECTS,
   HERO_CONTENT,
   LAB_EXPERIMENTS,
   PORTFOLIO_NAV_ITEMS,
@@ -26,6 +27,7 @@ export interface PortfolioRepository {
   getNavItems: () => readonly NavItem[];
   getSectionMetas: () => readonly PortfolioSectionMeta[];
   getLabExperiments: () => readonly LabExperimentMeta[];
+  getFeaturedProjects: () => readonly ProjectItem[];
   getProjects: () => Promise<readonly ProjectItem[]>;
   getExperiences: () => Promise<readonly ExperienceItem[]>;
 }
@@ -36,6 +38,8 @@ export const portfolioService: PortfolioRepository = {
   getNavItems: () => PORTFOLIO_NAV_ITEMS,
   getSectionMetas: () => PORTFOLIO_SECTIONS,
   getLabExperiments: () => LAB_EXPERIMENTS,
-  getProjects: async () => [],
+  getFeaturedProjects: () =>
+    FEATURED_PROJECTS.filter((project) => project.featured !== false),
+  getProjects: async () => FEATURED_PROJECTS,
   getExperiences: async () => [],
 };

@@ -1,3 +1,4 @@
+export { FeaturedProjectsSection } from './featured-projects-section';
 export {
   HeroDynamicDescription,
   type HeroDynamicDescriptionProps,
@@ -12,3 +13,4 @@ export {
   PortfolioSectionSlot,
   type PortfolioSectionSlotProps,
 } from './portfolio-section-slot';
+export { ProjectCard, type ProjectCardProps } from './project-card';

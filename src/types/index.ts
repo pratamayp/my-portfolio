@@ -8,6 +8,7 @@ export type {
   ExperienceItem,
   HeroContent,
   ProjectItem,
+  ProjectPlatform,
   SiteProfile,
   SocialLink,
 } from './portfolio';

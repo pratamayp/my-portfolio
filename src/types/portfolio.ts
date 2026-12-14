@@ -18,12 +18,18 @@ export interface HeroContent {
   description: string;
 }
 
+export type ProjectPlatform = 'Web' | 'Mobile' | 'Desktop' | 'Cross-Platform';
+
 export interface ProjectItem {
   id: string;
   slug: string;
   title: string;
   summary: string;
+  platform?: ProjectPlatform;
+  year?: string;
+  role?: string;
   tags: readonly string[];
+  imageUrl?: string;
   repoUrl?: string;
   liveUrl?: string;
   featured?: boolean;

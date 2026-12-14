@@ -1,4 +1,5 @@
 import {
+  FeaturedProjectsSection,
   HeroSection,
   PortfolioAmbientBackground,
 } from '@/components/features/portfolio';
@@ -9,6 +10,7 @@ export default function HomePage() {
     <MainLayout>
       <PortfolioAmbientBackground />
       <HeroSection />
+      <FeaturedProjectsSection />
     </MainLayout>
   );
 }
