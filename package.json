@@ -17,9 +17,11 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
     "@fontsource/cabin": "^5.3.0",
     "@fontsource/geist-mono": "^5.3.0",
     "@fontsource/merriweather": "^5.3.0",
+    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.91.0",
     "motion": "^15.0.2",

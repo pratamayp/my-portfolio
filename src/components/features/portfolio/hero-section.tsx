@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { Download } from 'lucide-react';
 import {
   motion,
   useReducedMotion,
@@ -6,6 +7,8 @@ import {
   useTransform,
 } from 'motion/react';
 
+import { GitHubIcon, LinkedInIcon } from '@/components/atoms';
+import { Button } from '@/components/ui/button';
 import { portfolioService } from '@/services';
 
 import { HeroDynamicDescription } from './hero-dynamic-description';
@@ -71,6 +74,13 @@ export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion() ?? false;
   const { introduction, description } = portfolioService.getHeroContent();
+  const { resumeUrl, socials } = portfolioService.getSiteProfile();
+  const githubHref =
+    socials.find((social) => social.label.toLowerCase() === 'github')?.href ??
+    '#';
+  const linkedinHref =
+    socials.find((social) => social.label.toLowerCase() === 'linkedin')?.href ??
+    '#';
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -115,6 +125,58 @@ export function HeroSection() {
             intervalMs={2500}
             className="text-muted-foreground mt-1.5 max-w-[52ch] font-sans text-[clamp(0.95rem,1.8vw,1.45rem)] leading-[1.65] font-normal tracking-[-0.01em]"
           />
+
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.9, ease: EASE_GLYPH }}
+            className="mt-8 flex flex-wrap items-center justify-center gap-4"
+          >
+            <Button
+              variant="default"
+              size="lg"
+              nativeButton={false}
+              className="gap-2 px-5"
+              render={
+                <a
+                  href={resumeUrl}
+                  {...(resumeUrl !== '#' ? { download: true } : {})}
+                />
+              }
+            >
+              <Download className="size-4" aria-hidden="true" />
+              <span>Download Resume</span>
+            </Button>
+
+            <div className="flex items-center gap-2.5">
+              {(
+                [
+                  {
+                    href: githubHref,
+                    label: 'GitHub profile',
+                    Icon: GitHubIcon,
+                  },
+                  {
+                    href: linkedinHref,
+                    label: 'LinkedIn profile',
+                    Icon: LinkedInIcon,
+                  },
+                ] as const
+              ).map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  {...(href !== '#'
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
+                  className="text-muted-foreground hover:text-primary focus-visible:ring-ring/50 inline-flex items-center justify-center rounded-md p-1 transition-all duration-150 ease-out hover:scale-105 focus-visible:ring-3 focus-visible:outline-none active:translate-y-px active:scale-95"
+                >
+                  <Icon className="size-8" />
+                </a>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </motion.div>
     </section>

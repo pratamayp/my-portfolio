@@ -6,11 +6,16 @@ export const SITE_PROFILE: SiteProfile = {
   tagline:
     'Frontend Engineer crafting clean code and seamless interfaces across web, mobile, and desktop.',
   githubUrl: 'https://github.com/pratamayp/',
+  resumeUrl: '#',
   socials: [
     {
       label: 'GitHub',
       href: 'https://github.com/pratamayp/',
       handle: '@pratamayp',
+    },
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/pratamayp/',
     },
   ],
 };
