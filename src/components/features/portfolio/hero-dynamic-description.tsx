@@ -32,13 +32,11 @@ interface Segment {
 const DEFAULT_HIGHLIGHT_TERMS = [
   'Frontend Engineer',
   'clean code',
-  'web',
-  'mobile',
-  'desktop',
+  'seamless interfaces',
+  'web, mobile, and desktop',
 ] as const;
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
-const EASE_SWEEP: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 function splitByTerms(
   text: string,
@@ -130,7 +128,7 @@ function applyTermSweepToDom(
 
 /**
  * Always-visible description that sequentially cycles through key terms in order,
- * sweeping characters one-by-one into bold italic primary formatting.
+ * sweeping characters one-by-one into bold underlined primary formatting.
  */
 export function HeroDynamicDescription({
   text,
@@ -197,7 +195,7 @@ export function HeroDynamicDescription({
 
     const controls = animate(sweepProgress, activeText.length, {
       duration: Math.max(0.32, activeText.length * 0.045),
-      ease: EASE_SWEEP,
+      ease: 'linear',
     });
 
     return () => controls.stop();
@@ -217,10 +215,10 @@ export function HeroDynamicDescription({
         data-term-text={segment.text}
         className="relative inline-grid items-baseline align-baseline"
       >
-        {/* Invisible bold-italic sizer prevents horizontal layout jitter */}
+        {/* Invisible bold sizer prevents horizontal layout jitter */}
         <span
           aria-hidden="true"
-          className="invisible col-start-1 row-start-1 font-semibold italic select-none"
+          className="invisible col-start-1 row-start-1 font-semibold select-none"
         >
           {segment.text}
         </span>
@@ -231,13 +229,13 @@ export function HeroDynamicDescription({
             className={cn(
               'transition-colors duration-300',
               isActive
-                ? 'text-primary font-semibold italic'
-                : 'text-muted-foreground font-normal not-italic'
+                ? 'text-primary decoration-primary/70 font-semibold underline underline-offset-4'
+                : 'text-muted-foreground font-normal no-underline'
             )}
           />
           <span
             data-term-rest=""
-            className="text-muted-foreground font-normal not-italic"
+            className="text-muted-foreground font-normal no-underline"
           >
             {segment.text}
           </span>

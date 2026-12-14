@@ -146,7 +146,7 @@ export function HeroSection() {
             text={description}
             nowrapPhrase="across web, mobile, and desktop."
             delayOffset={0.55}
-            intervalMs={2100}
+            intervalMs={2500}
             className="text-muted-foreground mt-1.5 max-w-[52ch] font-sans text-[clamp(0.95rem,1.8vw,1.45rem)] leading-[1.65] font-normal tracking-[-0.01em]"
           />
         </div>
