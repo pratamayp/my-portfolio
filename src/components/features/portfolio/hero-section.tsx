@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { type CSSProperties, useRef } from 'react';
 import { Download } from 'lucide-react';
 import {
   motion,
@@ -17,6 +17,11 @@ import { HeroSweepText } from './hero-sweep-text';
 const EASE_GLYPH: [number, number, number, number] = [0.32, 0.72, 0, 1];
 const HERO_CYCLE_DURATION = 7.2;
 const HERO_CYCLE_DELAY = 1.2;
+
+const HERO_READABILITY_BACKDROP_STYLE: CSSProperties = {
+  backgroundImage:
+    'radial-gradient(ellipse 52% 44% at 50% 52%, color-mix(in oklch, var(--background) 95%, transparent) 0%, color-mix(in oklch, var(--background) 92%, transparent) 24%, color-mix(in oklch, var(--background) 66%, transparent) 54%, transparent 88%)',
+};
 
 /**
  * Solid bar separator between Introduction and Description.
@@ -100,6 +105,12 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden px-6 py-20 md:px-12"
     >
+      <div
+        aria-hidden="true"
+        style={HERO_READABILITY_BACKDROP_STYLE}
+        className="pointer-events-none absolute inset-0 z-0 select-none"
+      />
+
       <motion.div
         style={{ y: scrollY, opacity: scrollOpacity }}
         className="relative z-10 w-full max-w-4xl"

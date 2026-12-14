@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect } from 'react';
+import { useEffect } from 'react';
 import {
   type MotionValue,
   motion,
@@ -212,13 +212,6 @@ const TOP_RIPPLES: readonly RipplePath[] = TOP_RIPPLE_CONFIGS.map(
   })
 );
 
-const CENTER_READABILITY_MASK_STYLE: CSSProperties = {
-  maskImage:
-    'radial-gradient(ellipse 52% 44% at 50% 52%, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.08) 24%, rgba(0, 0, 0, 0.34) 54%, rgba(0, 0, 0, 1) 88%)',
-  WebkitMaskImage:
-    'radial-gradient(ellipse 52% 44% at 50% 52%, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.08) 24%, rgba(0, 0, 0, 0.34) 54%, rgba(0, 0, 0, 1) 88%)',
-};
-
 function RippleContours({
   ripples,
   reducedMotion,
@@ -397,7 +390,6 @@ export function PortfolioAmbientBackground({
   return (
     <div
       aria-hidden="true"
-      style={CENTER_READABILITY_MASK_STYLE}
       className={cn(
         'pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-100 transition-opacity duration-300 select-none dark:opacity-45',
         className
