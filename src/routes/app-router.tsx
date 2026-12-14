@@ -1,0 +1,35 @@
+import { Suspense, lazy } from 'react';
+import { Route, Routes } from 'react-router-dom';
+
+import { ROUTES } from '@/lib';
+import HomePage from '@/pages/home-page';
+import NotFoundPage from '@/pages/not-found-page';
+
+const LabIndexPage = lazy(() => import('@/pages/lab-index-page'));
+const ItalicSweepDemo = lazy(() => import('@/pages/italic-sweep-demo'));
+const InversionCircleDemo = lazy(() => import('@/pages/inversion-circle-demo'));
+
+function RouteFallback() {
+  return (
+    <div className="bg-background text-muted-foreground flex min-h-screen items-center justify-center font-mono text-sm">
+      Loading...
+    </div>
+  );
+}
+
+export function AppRouter() {
+  return (
+    <Suspense fallback={<RouteFallback />}>
+      <Routes>
+        <Route path={ROUTES.HOME} element={<HomePage />} />
+        <Route path={ROUTES.LAB} element={<LabIndexPage />} />
+        <Route path={ROUTES.LAB_ITALIC_SWEEP} element={<ItalicSweepDemo />} />
+        <Route
+          path={ROUTES.LAB_INVERSION_CIRCLE}
+          element={<InversionCircleDemo />}
+        />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Suspense>
+  );
+}

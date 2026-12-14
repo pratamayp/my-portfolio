@@ -1,0 +1,41 @@
+import {
+  HERO_CONTENT,
+  LAB_EXPERIMENTS,
+  PORTFOLIO_NAV_ITEMS,
+  PORTFOLIO_SECTIONS,
+  SITE_PROFILE,
+} from '@/data';
+import type {
+  ExperienceItem,
+  HeroContent,
+  LabExperimentMeta,
+  NavItem,
+  PortfolioSectionMeta,
+  ProjectItem,
+  SiteProfile,
+} from '@/types';
+
+/**
+ * Data-access boundary for portfolio content.
+ * Currently backed by static typed config in `@/data`;
+ * designed to swap cleanly to Supabase queries in a later phase.
+ */
+export interface PortfolioRepository {
+  getSiteProfile: () => SiteProfile;
+  getHeroContent: () => HeroContent;
+  getNavItems: () => readonly NavItem[];
+  getSectionMetas: () => readonly PortfolioSectionMeta[];
+  getLabExperiments: () => readonly LabExperimentMeta[];
+  getProjects: () => Promise<readonly ProjectItem[]>;
+  getExperiences: () => Promise<readonly ExperienceItem[]>;
+}
+
+export const portfolioService: PortfolioRepository = {
+  getSiteProfile: () => SITE_PROFILE,
+  getHeroContent: () => HERO_CONTENT,
+  getNavItems: () => PORTFOLIO_NAV_ITEMS,
+  getSectionMetas: () => PORTFOLIO_SECTIONS,
+  getLabExperiments: () => LAB_EXPERIMENTS,
+  getProjects: async () => [],
+  getExperiences: async () => [],
+};
