@@ -2,9 +2,9 @@ import { ROUTES } from '@/lib';
 import type { LabExperimentMeta, NavItem, PortfolioSectionMeta } from '@/types';
 
 export const PORTFOLIO_NAV_ITEMS: readonly NavItem[] = [
-  { id: 'about', label: 'About', href: '#about' },
-  { id: 'experience', label: 'Experience', href: '#experience' },
   { id: 'projects', label: 'Projects', href: '#projects' },
+  { id: 'experience', label: 'Experience', href: '#experience' },
+  { id: 'stack', label: 'Stack', href: '#stack' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ] as const;
 

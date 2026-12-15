@@ -31,7 +31,10 @@ const HERO_READABILITY_BACKDROP_STYLE: CSSProperties = {
 function DynamicHeroSeparator({ reducedMotion }: { reducedMotion: boolean }) {
   if (reducedMotion) {
     return (
-      <div aria-hidden="true" className="my-5 flex items-center justify-center">
+      <div
+        aria-hidden="true"
+        className="my-3 flex items-center justify-center md:my-5"
+      >
         <span className="bg-primary block h-1.5 w-12 rounded-full" />
       </div>
     );
@@ -51,7 +54,7 @@ function DynamicHeroSeparator({ reducedMotion }: { reducedMotion: boolean }) {
         repeat: Infinity,
         ease: EASE_GLYPH,
       }}
-      className="mt-2.5 flex items-center justify-center overflow-hidden"
+      className="mt-1 flex items-center justify-center overflow-hidden max-md:max-h-6 md:mt-2.5"
     >
       <motion.span
         initial={{ scaleX: 0 }}
@@ -134,7 +137,7 @@ export function HeroSection() {
             nowrapPhrase="across web, mobile, and desktop."
             delayOffset={0.55}
             intervalMs={2500}
-            className="text-muted-foreground mt-1.5 max-w-[52ch] font-sans text-[clamp(0.95rem,1.8vw,1.45rem)] leading-[1.65] font-normal tracking-[-0.01em]"
+            className="text-muted-foreground mt-0.5 max-w-[52ch] font-sans text-[clamp(0.95rem,1.8vw,1.45rem)] leading-[1.65] font-normal tracking-[-0.01em] md:mt-1.5"
           />
 
           <motion.div

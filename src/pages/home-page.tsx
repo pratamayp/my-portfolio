@@ -6,15 +6,28 @@ import {
   TechStackSection,
   WorkExperienceSection,
 } from '@/components/features/portfolio';
-import { Footer } from '@/components/organisms';
+import { Footer, Navbar } from '@/components/organisms';
 import { MainLayout } from '@/components/templates';
+import { useTheme } from '@/hooks';
 import { portfolioService } from '@/services';
 
 export default function HomePage() {
   const { name, tagline } = portfolioService.getSiteProfile();
+  const navItems = portfolioService.getNavItems();
+  const { isDark, toggleTheme } = useTheme();
 
   return (
-    <MainLayout>
+    <MainLayout
+      showFloatingThemeToggle={false}
+      header={
+        <Navbar
+          brandName={name}
+          navItems={navItems}
+          isDark={isDark}
+          onToggleTheme={toggleTheme}
+        />
+      }
+    >
       <PortfolioAmbientBackground />
       <HeroSection />
       <FeaturedProjectsSection />

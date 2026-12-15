@@ -21,7 +21,7 @@ export function SectionContainer({
     <section
       id={id}
       className={cn(
-        'mx-auto w-full max-w-5xl scroll-mt-20 px-6 py-16 md:px-10 md:py-24',
+        'mx-auto w-full max-w-5xl px-6 py-16 md:px-10 md:py-24',
         className
       )}
     >
