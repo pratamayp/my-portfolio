@@ -5,6 +5,10 @@ import { ROUTES } from '@/lib';
 import HomePage from '@/pages/home-page';
 import NotFoundPage from '@/pages/not-found-page';
 
+import { ScrollManager } from './scroll-manager';
+
+const ProjectsPage = lazy(() => import('@/pages/projects-page'));
+const ProjectDetailPage = lazy(() => import('@/pages/project-detail-page'));
 const LabIndexPage = lazy(() => import('@/pages/lab-index-page'));
 const ItalicSweepDemo = lazy(() => import('@/pages/italic-sweep-demo'));
 const InversionCircleDemo = lazy(() => import('@/pages/inversion-circle-demo'));
@@ -24,8 +28,11 @@ function RouteFallback() {
 export function AppRouter() {
   return (
     <Suspense fallback={<RouteFallback />}>
+      <ScrollManager />
       <Routes>
         <Route path={ROUTES.HOME} element={<HomePage />} />
+        <Route path={ROUTES.PROJECTS} element={<ProjectsPage />} />
+        <Route path={ROUTES.PROJECT_DETAIL} element={<ProjectDetailPage />} />
         <Route path={ROUTES.LAB} element={<LabIndexPage />} />
         <Route path={ROUTES.LAB_ITALIC_SWEEP} element={<ItalicSweepDemo />} />
         <Route

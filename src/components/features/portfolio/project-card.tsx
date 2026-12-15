@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
+import { Link } from 'react-router-dom';
 
 import { GitHubIcon } from '@/components/atoms';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib';
+import { ROUTES, cn } from '@/lib';
 import type { ProjectItem } from '@/types';
 
 const EASE_GLYPH: [number, number, number, number] = [0.32, 0.72, 0, 1];
@@ -12,7 +13,6 @@ const EASE_GLYPH: [number, number, number, number] = [0.32, 0.72, 0, 1];
 export interface ProjectCardProps {
   project: ProjectItem;
   index: number;
-  isLead?: boolean;
   isNarrow?: boolean;
   className?: string;
 }
@@ -25,7 +25,6 @@ export interface ProjectCardProps {
 export function ProjectCard({
   project,
   index,
-  isLead = false,
   isNarrow = false,
   className,
 }: ProjectCardProps) {
@@ -45,8 +44,8 @@ export function ProjectCard({
   const isRevealed = isActive || isTouchOnly || !project.imageUrl;
   const hasLiveUrl = Boolean(project.liveUrl && project.liveUrl !== '#');
   const hasRepoUrl = Boolean(project.repoUrl && project.repoUrl !== '#');
-  const hasLinks = hasLiveUrl || hasRepoUrl;
   const metaParts = [project.platform, project.year].filter(Boolean);
+  const detailPath = `${ROUTES.PROJECTS}/${project.slug}`;
 
   const transition = prefersReducedMotion
     ? { duration: 0 }
@@ -83,10 +82,10 @@ export function ProjectCard({
       )}
     >
       <div className="border-border/60 bg-card text-card-foreground relative flex h-107.5 flex-col overflow-hidden rounded-[1.125rem] border shadow-[inset_0_1px_0_oklch(1_0_0/0.55)] md:h-115 dark:shadow-[inset_0_1px_0_oklch(1_0_0/0.06)]">
-        {/* Cover image: occupies 100% at rest and shrinks smoothly to ~58% on hover */}
+        {/* Cover image: occupies 100% at rest and shrinks smoothly to ~50% on hover */}
         <motion.div
           initial={false}
-          animate={{ height: isRevealed ? '58%' : '100%' }}
+          animate={{ height: isRevealed ? '50%' : '100%' }}
           transition={transition}
           className="bg-muted/40 relative w-full shrink-0 overflow-hidden"
         >
@@ -115,18 +114,10 @@ export function ProjectCard({
           />
 
           <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between gap-2">
-            {metaParts.length > 0 ? (
+            {metaParts.length > 0 && (
               <div className="border-border/60 bg-card/85 text-card-foreground inline-flex items-center rounded-full border px-3 py-1 font-sans text-xs font-medium tracking-wide shadow-xs backdrop-blur-xs">
                 <span>{metaParts.join(' · ')}</span>
               </div>
-            ) : (
-              <span />
-            )}
-
-            {isLead && (
-              <span className="border-tertiary/30 bg-card/85 text-tertiary rounded-full border px-3 py-1 font-sans text-xs font-semibold tracking-wide shadow-xs backdrop-blur-xs dark:text-amber-300">
-                Flagship
-              </span>
             )}
           </div>
         </motion.div>
@@ -139,7 +130,7 @@ export function ProjectCard({
             'pointer-events-none absolute inset-x-5 z-10 flex flex-col md:inset-x-6',
             isRevealed
               ? cn(
-                  'top-[calc(58%+1.25rem+1px)] gap-0.5',
+                  'top-[calc(50%+1rem+1px)] gap-0.5 md:top-[calc(50%+1.125rem+1px)]',
                   !isNarrow &&
                     'sm:flex-row sm:items-baseline sm:justify-between sm:gap-3'
                 )
@@ -196,7 +187,7 @@ export function ProjectCard({
                 }
           }
           aria-hidden={!isRevealed}
-          className="border-border/50 flex min-h-0 flex-1 flex-col justify-between gap-3 border-t p-5 md:px-6 md:py-5"
+          className="border-border/50 flex min-h-0 flex-1 flex-col justify-between gap-2.5 border-t px-5 py-4 md:px-6 md:py-4.5"
         >
           <div className="flex flex-col gap-1.5">
             <div
@@ -237,50 +228,64 @@ export function ProjectCard({
               ))}
             </ul>
 
-            {hasLinks && (
-              <div className="flex items-center gap-2">
-                {hasRepoUrl && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    nativeButton={false}
-                    render={
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${project.title} source code on GitHub`}
-                      />
-                    }
-                  >
-                    <GitHubIcon data-icon="inline-start" aria-hidden="true" />
-                    <span>Code</span>
-                  </Button>
-                )}
-                {hasLiveUrl && (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    nativeButton={false}
-                    className="group/link"
-                    render={
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      />
-                    }
-                  >
-                    <span>Visit</span>
-                    <ArrowUpRight
-                      data-icon="inline-end"
-                      className="transition-transform duration-150 ease-out group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-                      aria-hidden="true"
+            <div
+              className="flex items-center gap-2"
+              onClick={(event) => event.stopPropagation()}
+            >
+              {hasRepoUrl && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  nativeButton={false}
+                  render={
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.title} source code on GitHub`}
                     />
-                  </Button>
-                )}
-              </div>
-            )}
+                  }
+                >
+                  <GitHubIcon data-icon="inline-start" aria-hidden="true" />
+                  <span>Code</span>
+                </Button>
+              )}
+              {hasLiveUrl && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  nativeButton={false}
+                  className="group/link"
+                  render={
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    />
+                  }
+                >
+                  <span>Visit</span>
+                  <ArrowUpRight
+                    data-icon="inline-end"
+                    className="transition-transform duration-150 ease-out group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </Button>
+              )}
+              <Link
+                to={detailPath}
+                aria-label={`View details for ${project.title}`}
+                className="group/detail text-primary hover:text-primary/85 focus-visible:ring-ring/50 inline-flex items-center gap-1 rounded-sm font-sans text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              >
+                <span className="underline-offset-4 group-hover/detail:underline">
+                  View details
+                </span>
+                <ArrowRight
+                  className="size-3.5 transition-transform duration-150 ease-out group-hover/detail:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
           </div>
         </motion.div>
       </div>

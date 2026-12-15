@@ -1,9 +1,11 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
+import { Link } from 'react-router-dom';
 
-import { GitHubIcon, SectionContainer } from '@/components/atoms';
+import { SectionContainer } from '@/components/atoms';
 import { SectionHeader } from '@/components/molecules';
 import { Button } from '@/components/ui/button';
+import { ROUTES } from '@/lib';
 import { portfolioService } from '@/services';
 
 import { ProjectCard } from './project-card';
@@ -32,7 +34,6 @@ function getBentoSpanClass(index: number, total: number): string {
 export function FeaturedProjectsSection() {
   const prefersReducedMotion = useReducedMotion() ?? false;
   const projects = portfolioService.getFeaturedProjects();
-  const { githubUrl } = portfolioService.getSiteProfile();
 
   return (
     <SectionContainer
@@ -53,7 +54,6 @@ export function FeaturedProjectsSection() {
               key={project.id}
               project={project}
               index={index}
-              isLead={index === 0}
               isNarrow={spanClass === 'md:col-span-5'}
               className={spanClass}
             />
@@ -72,16 +72,12 @@ export function FeaturedProjectsSection() {
           variant="outline"
           size="lg"
           nativeButton={false}
-          className="group/github gap-2 px-5"
-          render={
-            <a href={githubUrl} target="_blank" rel="noopener noreferrer" />
-          }
+          className="group/projects gap-2 px-5"
+          render={<Link to={ROUTES.PROJECTS} />}
         >
-          <GitHubIcon data-icon="inline-start" aria-hidden="true" />
-          <span>Explore more on GitHub</span>
-          <ArrowUpRight
-            data-icon="inline-end"
-            className="transition-transform duration-150 ease-out group-hover/github:translate-x-0.5 group-hover/github:-translate-y-0.5"
+          <span>View all projects</span>
+          <ArrowRight
+            className="transition-transform duration-150 ease-out group-hover/projects:translate-x-0.5"
             aria-hidden="true"
           />
         </Button>
