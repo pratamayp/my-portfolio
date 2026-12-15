@@ -9,6 +9,15 @@
       content="Yoga Pratama — Frontend Engineer crafting clean code and seamless interfaces across web, mobile, and desktop."
     />
     <title>Yoga Pratama — Frontend Engineer</title>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
