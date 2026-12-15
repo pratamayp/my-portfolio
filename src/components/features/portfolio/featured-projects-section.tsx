@@ -34,7 +34,10 @@ export function FeaturedProjectsSection() {
   const { githubUrl } = portfolioService.getSiteProfile();
 
   return (
-    <SectionContainer id="projects" className="relative z-10 py-20 md:py-28">
+    <SectionContainer
+      id="projects"
+      className="relative z-10 max-w-6xl py-20 md:py-28"
+    >
       <motion.header
         initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}

@@ -82,7 +82,7 @@ export function ProjectCard({
         className
       )}
     >
-      <div className="border-border/60 bg-card text-card-foreground relative flex h-[430px] flex-col overflow-hidden rounded-[calc(1.5rem-0.375rem)] border shadow-[inset_0_1px_0_oklch(1_0_0/0.55)] md:h-[460px] dark:shadow-[inset_0_1px_0_oklch(1_0_0/0.06)]">
+      <div className="border-border/60 bg-card text-card-foreground relative flex h-107.5 flex-col overflow-hidden rounded-[1.125rem] border shadow-[inset_0_1px_0_oklch(1_0_0/0.55)] md:h-115 dark:shadow-[inset_0_1px_0_oklch(1_0_0/0.06)]">
         {/* Cover image: occupies 100% at rest and shrinks smoothly to ~58% on hover */}
         <motion.div
           initial={false}
@@ -109,32 +109,10 @@ export function ProjectCard({
             transition={
               prefersReducedMotion
                 ? { duration: 0 }
-                : { duration: 0.35, ease: EASE_GLYPH }
+                : { duration: 0.5, ease: 'easeInOut' }
             }
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent"
+            className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/85 via-black/40 to-transparent"
           />
-
-          <motion.div
-            aria-hidden={isRevealed}
-            initial={false}
-            animate={{
-              opacity: isRevealed ? 0 : 1,
-              y: isRevealed ? 10 : 0,
-            }}
-            transition={
-              prefersReducedMotion
-                ? { duration: 0 }
-                : { duration: 0.3, ease: EASE_GLYPH }
-            }
-            className="pointer-events-none absolute inset-x-5 bottom-5 flex flex-col gap-1 md:inset-x-6 md:bottom-6"
-          >
-            <h3 className="font-heading text-xl leading-snug font-bold tracking-tight text-white drop-shadow-xs md:text-2xl">
-              {project.title}
-            </h3>
-            {project.role && (
-              <p className="font-mono text-xs text-white/75">{project.role}</p>
-            )}
-          </motion.div>
 
           <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between gap-2">
             {metaParts.length > 0 ? (
@@ -151,6 +129,54 @@ export function ProjectCard({
               </span>
             )}
           </div>
+        </motion.div>
+
+        {/* Morphing title & role: travels from the bottom of the cover to the middle details header */}
+        <motion.div
+          layout="position"
+          transition={transition}
+          className={cn(
+            'pointer-events-none absolute inset-x-5 z-10 flex flex-col md:inset-x-6',
+            isRevealed
+              ? cn(
+                  'top-[calc(58%+1.25rem+1px)] gap-0.5',
+                  !isNarrow &&
+                    'sm:flex-row sm:items-baseline sm:justify-between sm:gap-3'
+                )
+              : 'bottom-5 gap-1 md:bottom-6'
+          )}
+        >
+          <motion.h3
+            layout="position"
+            transition={transition}
+            className={cn(
+              'font-heading w-fit text-lg leading-snug font-bold tracking-tight transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none md:text-xl',
+              isRevealed ? 'text-foreground' : 'text-white drop-shadow-xs'
+            )}
+          >
+            <motion.span
+              initial={false}
+              animate={{ scale: isRevealed ? 1 : 1.08 }}
+              transition={transition}
+              className="inline-block origin-left"
+            >
+              {project.title}
+            </motion.span>
+          </motion.h3>
+          {project.role && (
+            <motion.span
+              layout="position"
+              transition={transition}
+              className={cn(
+                'shrink-0 font-mono transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
+                isRevealed
+                  ? 'text-muted-foreground text-[11px]'
+                  : 'text-xs text-white/75'
+              )}
+            >
+              {project.role}
+            </motion.span>
+          )}
         </motion.div>
 
         {/* Details panel: revealed smoothly in the lower ~42% */}
@@ -174,17 +200,18 @@ export function ProjectCard({
         >
           <div className="flex flex-col gap-1.5">
             <div
+              aria-hidden="true"
               className={cn(
-                'flex flex-col gap-0.5',
+                'pointer-events-none invisible flex flex-col gap-0.5 select-none',
                 !isNarrow &&
                   'sm:flex-row sm:items-baseline sm:justify-between sm:gap-3'
               )}
             >
-              <h3 className="font-heading text-foreground text-lg leading-snug font-bold tracking-tight md:text-xl">
+              <h3 className="font-heading text-lg leading-snug font-bold tracking-tight md:text-xl">
                 {project.title}
               </h3>
               {project.role && (
-                <span className="text-muted-foreground shrink-0 font-mono text-[11px]">
+                <span className="shrink-0 font-mono text-[11px]">
                   {project.role}
                 </span>
               )}
