@@ -68,4 +68,12 @@ export const LAB_EXPERIMENTS: readonly LabExperimentMeta[] = [
     path: ROUTES.LAB_INVERSION_CIRCLE,
     tags: ['Clip-Path', 'Scroll', 'Contrast'],
   },
+  {
+    id: 'animated-wave-footer',
+    title: 'Animated Wave Footer',
+    description:
+      'Layered SVG wave footer with continuous horizontal wave motion, newsletter form, quick links, and social actions.',
+    path: ROUTES.LAB_ANIMATED_WAVE_FOOTER,
+    tags: ['SVG', 'Animation', 'Footer'],
+  },
 ] as const;

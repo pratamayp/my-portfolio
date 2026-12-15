@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { FlaskConical } from 'lucide-react';
 
-import { ThemeToggle } from '@/components/molecules';
+import { BackToTopButton, ThemeToggle } from '@/components/molecules';
 import { useTheme } from '@/hooks';
 import { ROUTES } from '@/lib';
 
@@ -30,6 +30,7 @@ export function MainLayout({ children }: MainLayoutProps) {
       </div>
 
       <main className="min-h-screen">{children}</main>
+      <BackToTopButton />
     </div>
   );
 }

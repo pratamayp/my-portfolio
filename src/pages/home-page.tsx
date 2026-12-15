@@ -11,7 +11,7 @@ import { MainLayout } from '@/components/templates';
 import { portfolioService } from '@/services';
 
 export default function HomePage() {
-  const { name, githubUrl } = portfolioService.getSiteProfile();
+  const { name, tagline } = portfolioService.getSiteProfile();
 
   return (
     <MainLayout>
@@ -21,7 +21,7 @@ export default function HomePage() {
       <WorkExperienceSection />
       <TechStackSection />
       <ContactSection />
-      <Footer ownerName={name} githubUrl={githubUrl} />
+      <Footer ownerName={name} tagline={tagline} />
     </MainLayout>
   );
 }

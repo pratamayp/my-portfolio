@@ -8,6 +8,9 @@ import NotFoundPage from '@/pages/not-found-page';
 const LabIndexPage = lazy(() => import('@/pages/lab-index-page'));
 const ItalicSweepDemo = lazy(() => import('@/pages/italic-sweep-demo'));
 const InversionCircleDemo = lazy(() => import('@/pages/inversion-circle-demo'));
+const AnimatedWaveFooterDemo = lazy(
+  () => import('@/pages/animated-wave-footer-demo')
+);
 
 function RouteFallback() {
   return (
@@ -27,6 +30,10 @@ export function AppRouter() {
         <Route
           path={ROUTES.LAB_INVERSION_CIRCLE}
           element={<InversionCircleDemo />}
+        />
+        <Route
+          path={ROUTES.LAB_ANIMATED_WAVE_FOOTER}
+          element={<AnimatedWaveFooterDemo />}
         />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
