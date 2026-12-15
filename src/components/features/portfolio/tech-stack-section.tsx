@@ -55,6 +55,14 @@ export function TechStackSection() {
               key={item.id}
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={
+                prefersReducedMotion
+                  ? undefined
+                  : {
+                      scale: 1.05,
+                      transition: { duration: 0.2, ease: EASE_GLYPH },
+                    }
+              }
               viewport={{ once: true, amount: 0.2 }}
               transition={{
                 duration: 0.45,
