@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 
 import { GitHubIcon, SectionContainer } from '@/components/atoms';
+import { SectionHeader } from '@/components/molecules';
 import { Button } from '@/components/ui/button';
 import { portfolioService } from '@/services';
 
@@ -38,22 +39,11 @@ export function FeaturedProjectsSection() {
       id="projects"
       className="relative z-10 max-w-6xl py-20 md:py-28"
     >
-      <motion.header
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.6, ease: EASE_GLYPH }}
-        className="mx-auto flex max-w-2xl flex-col items-center text-center"
-      >
-        <h2 className="font-heading text-foreground pb-1 text-[clamp(1.85rem,3.6vw,3rem)] leading-[1.18] font-normal tracking-tight">
-          Featured <span className="text-primary italic">Projects.</span>
-        </h2>
-
-        <p className="text-muted-foreground max-w-[52ch] font-sans text-[clamp(0.95rem,1.4vw,1.125rem)] leading-[1.65]">
-          Selected interfaces and systems crafted across web, mobile, and
-          desktop.
-        </p>
-      </motion.header>
+      <SectionHeader
+        title="Featured"
+        accent="Projects."
+        description="Selected interfaces and systems crafted across web, mobile, and desktop."
+      />
 
       <div className="mt-12 grid grid-cols-1 gap-5 md:mt-16 md:grid-cols-12 md:gap-6">
         {projects.map((project, index) => {
