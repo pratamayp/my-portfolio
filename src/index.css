@@ -149,3 +149,24 @@
     font-family: var(--font-sans);
   }
 }
+
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: none !important;
+}
+
+html.theme-transition-fallback *,
+html.theme-transition-fallback *::before,
+html.theme-transition-fallback *::after {
+  transition-property:
+    color, background-color, border-color, text-decoration-color, fill, stroke !important;
+  transition-duration: 300ms !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
