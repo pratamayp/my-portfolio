@@ -61,30 +61,31 @@ export function TechStackSection() {
                 delay: prefersReducedMotion ? 0 : Math.min(index * 0.03, 0.24),
                 ease: EASE_GLYPH,
               }}
-              className="border-border/80 bg-card/95 text-card-foreground hover:border-primary/40 flex w-[calc((100%-0.75rem)/2)] items-center gap-3.5 rounded-2xl border p-4 shadow-xs transition-colors duration-200 sm:w-[calc((100%-1.5rem)/3)] md:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]"
+              className="border-border/80 bg-card/95 text-card-foreground hover:border-primary/40 flex w-[calc((100%-0.75rem)/2)] items-center gap-2 rounded-2xl border p-4 shadow-xs transition-colors duration-200 sm:w-[calc((100%-1.5rem)/3)] md:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]"
             >
-              {/* Logo / icon placeholder slot */}
-              <div
-                aria-hidden="true"
-                className="border-border/70 bg-muted/60 text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-xl border font-mono text-xs font-semibold uppercase"
-              >
-                {item.iconUrl ? (
-                  <img
-                    src={item.iconUrl}
-                    alt=""
-                    loading="lazy"
-                    className="size-5 object-contain"
-                  />
-                ) : (
+              {/* Logo / icon slot */}
+              {item.iconUrl ? (
+                <img
+                  src={item.iconUrl}
+                  alt=""
+                  loading="lazy"
+                  aria-hidden="true"
+                  className="size-9 shrink-0 object-contain"
+                />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="border-border/70 bg-muted/60 text-muted-foreground flex size-9 shrink-0 items-center justify-center rounded-xl border font-mono text-xs font-semibold uppercase"
+                >
                   <span>{item.name.slice(0, 2)}</span>
-                )}
-              </div>
+                </div>
+              )}
 
               <div className="flex min-w-0 flex-col">
                 <span className="text-foreground truncate font-sans text-sm font-semibold tracking-tight md:text-base">
                   {item.name}
                 </span>
-                <span className="text-muted-foreground truncate font-mono text-[11px]">
+                <span className="text-muted-foreground truncate font-sans text-[11px]">
                   {item.role}
                 </span>
               </div>
