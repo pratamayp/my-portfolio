@@ -61,6 +61,7 @@ export type TechCategory =
 
 export interface TechStackItem {
   id: string;
+  slug?: string;
   name: string;
   role: string;
   iconUrl?: string;

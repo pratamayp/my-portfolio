@@ -35,8 +35,8 @@ export function Footer({ ownerName, tagline }: FooterProps) {
         reducedMotion={prefersReducedMotion}
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 pt-28 pb-12 md:px-10 md:pt-36 md:pb-14">
-        <div className="grid gap-10 sm:grid-cols-[1.5fr_1fr] sm:items-start">
+      <div className="relative z-10 mx-auto max-w-6xl px-6 pt-28 md:px-10 md:pt-36">
+        <div className="grid gap-6 sm:grid-cols-[1.5fr_1fr] sm:items-start sm:gap-10">
           <div>
             <div className="flex items-center gap-3">
               <BrandLogo className="w-6" />
@@ -78,7 +78,7 @@ export function Footer({ ownerName, tagline }: FooterProps) {
           </div>
         </div>
 
-        <div className="border-border/60 text-muted-foreground mt-12 border-t pt-6 text-center text-sm">
+        <div className="border-border/60 text-muted-foreground mt-6 border-t py-6 text-center text-sm sm:mt-12">
           <p>
             &copy; {currentYear} {ownerName}. Built with craft.
           </p>

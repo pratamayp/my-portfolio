@@ -1,19 +1,22 @@
 import { useState } from 'react';
+import { type VariantProps } from 'class-variance-authority';
 import { motion, useMotionValue, useTransform } from 'motion/react';
 
 import { cn } from '@/lib/utils';
 
-import { Button } from './button';
+import { Button, buttonVariants } from './button';
 
 export interface AnimatedThemeToggleProps {
   isDark?: boolean;
   onToggle?: () => void;
+  variant?: VariantProps<typeof buttonVariants>['variant'];
   className?: string;
 }
 
 export const AnimatedThemeToggle = ({
   isDark: controlledIsDark,
   onToggle,
+  variant = 'outline',
   className,
 }: AnimatedThemeToggleProps) => {
   const [uncontrolledTheme, setUncontrolledTheme] = useState<'light' | 'dark'>(
@@ -37,7 +40,7 @@ export const AnimatedThemeToggle = ({
       onClick={handleClick}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       className={cn('cursor-pointer', className)}
-      variant="outline"
+      variant={variant}
       size="icon"
     >
       <SolarSwitch isDark={isDark} />

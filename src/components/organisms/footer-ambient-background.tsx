@@ -73,7 +73,7 @@ export function FooterAmbientBackground({
         style={
           reducedMotion ? undefined : { y: parallaxY, scale: parallaxScale }
         }
-        className="absolute inset-x-0 bottom-0 h-[84%] mask-[linear-gradient(to_bottom,transparent_0%,black_32%,black_100%)]"
+        className="absolute inset-x-0 bottom-0 h-full mask-[linear-gradient(to_bottom,transparent_0%,black_22%,black_100%)] sm:h-[84%] sm:mask-[linear-gradient(to_bottom,transparent_0%,black_32%,black_100%)]"
       >
         <WaveLayer
           d="M0 210C220 50 420 20 620 110C820 200 1000 280 1220 140C1420 25 1620 270 1800 210V500H0V210Z"

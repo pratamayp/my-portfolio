@@ -265,7 +265,7 @@ export function HeroDynamicDescription({
     >
       {leadingSegments.map((segment, idx) => renderSegment(segment, idx))}
       {nowrapSegments.length > 0 && (
-        <span className="inline-block min-[360px]:whitespace-nowrap">
+        <span className="inline-block sm:whitespace-nowrap">
           {nowrapSegments.map((segment, idx) =>
             renderSegment(segment, leadingSegments.length + idx)
           )}
