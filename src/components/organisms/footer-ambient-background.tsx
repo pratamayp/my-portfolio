@@ -1,73 +1,52 @@
 import type { RefObject } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 
-interface HorizonArcConfig {
-  id: string;
-  d: string;
-  stroke: string;
-  strokeWidth: number;
-  opacity: number;
-  dashArray?: string;
-  pulse?: {
-    stroke: string;
-    duration: number;
-    delay: number;
-    length: number;
-  };
-}
-
-const HORIZON_ARCS: readonly HorizonArcConfig[] = [
-  {
-    id: 'footer-arc-1',
-    d: 'M -80 420 C 260 210, 620 170, 960 260 C 1180 318, 1340 280, 1520 190',
-    stroke: 'var(--primary)',
-    strokeWidth: 1.5,
-    opacity: 0.24,
-    pulse: {
-      stroke: 'var(--primary)',
-      duration: 9,
-      delay: 0.4,
-      length: 0.16,
-    },
-  },
-  {
-    id: 'footer-arc-2',
-    d: 'M -60 440 C 310 265, 690 230, 1040 310 C 1240 356, 1380 325, 1520 250',
-    stroke: 'var(--tertiary)',
-    strokeWidth: 1.25,
-    opacity: 0.2,
-    dashArray: '6 8',
-  },
-  {
-    id: 'footer-arc-3',
-    d: 'M -40 460 C 340 315, 750 290, 1120 355 C 1290 385, 1410 365, 1520 315',
-    stroke: 'var(--secondary)',
-    strokeWidth: 1.35,
-    opacity: 0.22,
-    pulse: {
-      stroke: 'var(--secondary)',
-      duration: 11,
-      delay: 1.8,
-      length: 0.14,
-    },
-  },
-  {
-    id: 'footer-arc-4',
-    d: 'M 120 460 C 440 360, 820 345, 1180 395 C 1330 416, 1430 404, 1520 370',
-    stroke: 'var(--primary)',
-    strokeWidth: 1.1,
-    opacity: 0.16,
-  },
-];
-
 export interface FooterAmbientBackgroundProps {
   footerRef: RefObject<HTMLElement | null>;
   reducedMotion: boolean;
 }
 
+interface WaveLayerProps {
+  d: string;
+  fillClassName: string;
+  duration: number;
+  reducedMotion: boolean;
+}
+
+function WaveLayer({
+  d,
+  fillClassName,
+  duration,
+  reducedMotion,
+}: WaveLayerProps) {
+  return (
+    <motion.div
+      animate={reducedMotion ? undefined : { x: ['0%', '-50%'] }}
+      transition={
+        reducedMotion
+          ? undefined
+          : { duration, repeat: Infinity, ease: 'linear' }
+      }
+      className="absolute inset-y-0 left-0 flex h-full w-[200%] min-w-[3600px]"
+    >
+      {[0, 1].map((index) => (
+        <svg
+          key={index}
+          className="h-full w-1/2 shrink-0"
+          viewBox="0 0 1800 500"
+          preserveAspectRatio="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d={d} fill="currentColor" className={fillClassName} />
+        </svg>
+      ))}
+    </motion.div>
+  );
+}
+
 /**
- * Self-contained Motion-driven SVG background for the footer featuring
- * bottom-origin horizon arcs with traveling pulse highlights and scroll depth.
+ * Self-contained animated SVG wave background for the footer with two
+ * independently paced wave layers that continuously shift relative to each other.
  */
 export function FooterAmbientBackground({
   footerRef,
@@ -78,75 +57,37 @@ export function FooterAmbientBackground({
     offset: ['start end', 'end end'],
   });
 
-  const parallaxY = useTransform(scrollYProgress, [0, 1], [24, 0]);
-  const parallaxScale = useTransform(scrollYProgress, [0, 1], [0.98, 1]);
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [16, 0]);
+  const parallaxScale = useTransform(scrollYProgress, [0, 1], [0.99, 1]);
 
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
     >
-      {/* Subtle warm radial glow anchored at bottom-right */}
-      <div
-        className="absolute inset-0 opacity-60 dark:opacity-35"
-        style={{
-          backgroundImage:
-            'radial-gradient(ellipse 65% 75% at 78% 105%, color-mix(in oklch, var(--primary) 16%, transparent) 0%, color-mix(in oklch, var(--tertiary) 8%, transparent) 42%, transparent 78%)',
-        }}
-      />
+      {/* Background gradient transitioning from transparent at top to solid base at bottom */}
+      <div className="via-background/70 to-background absolute inset-0 bg-linear-to-b from-transparent via-50%" />
+      <div className="to-primary/15 dark:to-primary/6 absolute inset-0 bg-linear-to-b from-transparent via-transparent" />
 
       <motion.div
         style={
           reducedMotion ? undefined : { y: parallaxY, scale: parallaxScale }
         }
-        className="absolute inset-0"
+        className="absolute inset-x-0 bottom-0 h-[84%] mask-[linear-gradient(to_bottom,transparent_0%,black_32%,black_100%)]"
       >
-        <svg
-          viewBox="0 0 1440 420"
-          preserveAspectRatio="xMidYMax slice"
-          fill="none"
-          className="h-full w-full opacity-95 dark:opacity-65"
-        >
-          {HORIZON_ARCS.map((arc) => (
-            <g key={arc.id}>
-              <path
-                d={arc.d}
-                stroke={arc.stroke}
-                strokeWidth={arc.strokeWidth}
-                strokeOpacity={arc.opacity}
-                strokeDasharray={arc.dashArray}
-                strokeLinecap="round"
-              />
-              {arc.pulse && !reducedMotion && (
-                <motion.path
-                  d={arc.d}
-                  stroke={arc.pulse.stroke}
-                  strokeWidth={arc.strokeWidth + 0.6}
-                  strokeOpacity={0.55}
-                  strokeLinecap="round"
-                  initial={{
-                    pathLength: arc.pulse.length,
-                    pathOffset: -arc.pulse.length,
-                  }}
-                  animate={{
-                    pathOffset: 1,
-                  }}
-                  transition={{
-                    duration: arc.pulse.duration,
-                    delay: arc.pulse.delay,
-                    repeat: Infinity,
-                    repeatDelay: 2.5,
-                    ease: 'linear',
-                  }}
-                />
-              )}
-            </g>
-          ))}
-        </svg>
+        <WaveLayer
+          d="M0 210C220 50 420 20 620 110C820 200 1000 280 1220 140C1420 25 1620 270 1800 210V500H0V210Z"
+          fillClassName="text-primary/14 dark:text-primary/7"
+          duration={18}
+          reducedMotion={reducedMotion}
+        />
+        <WaveLayer
+          d="M0 175C200 275 420 260 620 130C820 10 1040 90 1240 220C1440 310 1620 100 1800 175V500H0V175Z"
+          fillClassName="text-primary/24 dark:text-primary/11"
+          duration={11}
+          reducedMotion={reducedMotion}
+        />
       </motion.div>
-
-      {/* Soft top fade so the footer blends cleanly from its top hairline */}
-      <div className="from-background via-background/35 absolute inset-x-0 top-0 h-24 bg-linear-to-b to-transparent" />
     </div>
   );
 }
