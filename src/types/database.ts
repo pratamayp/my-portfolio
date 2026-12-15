@@ -214,6 +214,61 @@ export type Database = {
         };
         Relationships: [];
       };
+      work_experiences: {
+        Row: {
+          company: string;
+          company_url: string | null;
+          created_at: string;
+          employment_type: string | null;
+          highlights: string[];
+          id: string;
+          is_current: boolean;
+          location: string | null;
+          period: string;
+          role: string;
+          slug: string;
+          sort_order: number;
+          summary: string;
+          tags: string[];
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          company: string;
+          company_url?: string | null;
+          created_at?: string;
+          employment_type?: string | null;
+          highlights?: string[];
+          id?: string;
+          is_current?: boolean;
+          location?: string | null;
+          period: string;
+          role: string;
+          slug: string;
+          sort_order?: number;
+          summary: string;
+          tags?: string[];
+          updated_at?: string;
+        };
+        Update: {
+          company?: string;
+          company_url?: string | null;
+          created_at?: string;
+          employment_type?: string | null;
+          highlights?: string[];
+          id?: string;
+          is_current?: boolean;
+          location?: string | null;
+          period?: string;
+          role?: string;
+          slug?: string;
+          sort_order?: number;
+          summary?: string;
+          tags?: string[];
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;

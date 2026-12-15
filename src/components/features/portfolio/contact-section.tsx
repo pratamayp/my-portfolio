@@ -53,7 +53,10 @@ export function ContactSection() {
   };
 
   return (
-    <SectionContainer id="contact" className="relative z-10 py-20 md:py-28">
+    <SectionContainer
+      id="contact"
+      className="relative z-10 scroll-mt-24 py-20 md:scroll-mt-28 md:py-28"
+    >
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

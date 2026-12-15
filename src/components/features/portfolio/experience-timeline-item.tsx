@@ -38,7 +38,7 @@ export function ExperienceTimelineItem({
         ease: EASE_GLYPH,
       }}
       className={cn(
-        'group relative pl-8 md:grid md:grid-cols-[14rem_2.5rem_minmax(0,1fr)] md:items-start md:pl-0',
+        'group relative pl-8 md:grid md:grid-cols-[17rem_2rem_minmax(0,1fr)] md:items-start md:pl-0',
         className
       )}
     >
@@ -55,7 +55,7 @@ export function ExperienceTimelineItem({
           )}
         </div>
 
-        <div className="font-heading text-foreground text-base font-bold">
+        <div className="font-heading text-foreground text-base font-bold md:whitespace-nowrap">
           {experience.companyUrl ? (
             <a
               href={experience.companyUrl}
@@ -79,7 +79,7 @@ export function ExperienceTimelineItem({
       {/* Center timeline node */}
       <div
         aria-hidden="true"
-        className="absolute top-2 left-[11px] -translate-x-1/2 md:static md:flex md:translate-x-0 md:justify-center md:pt-2"
+        className="absolute top-2 left-2.75 -translate-x-1/2 md:static md:flex md:translate-x-0 md:justify-center md:pt-2"
       >
         <span
           className={cn(

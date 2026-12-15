@@ -10,6 +10,7 @@ import {
 } from '@/data';
 import { supabase } from '@/lib';
 import type {
+  EmploymentType,
   ExperienceItem,
   HeroContent,
   LabExperimentMeta,
@@ -73,5 +74,32 @@ export const portfolioService: PortfolioRepository = {
     }));
   },
   getProjects: async () => FEATURED_PROJECTS,
-  getExperiences: async () => WORK_EXPERIENCES,
+  getExperiences: async () => {
+    const { data, error } = await supabase
+      .from('work_experiences')
+      .select(
+        'id, slug, role, company, company_url, location, employment_type, period, is_current, summary, highlights, tags'
+      )
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    return data.map((row) => ({
+      id: row.id,
+      slug: row.slug,
+      role: row.role,
+      company: row.company,
+      companyUrl: row.company_url ?? undefined,
+      location: row.location ?? undefined,
+      employmentType: (row.employment_type as EmploymentType) ?? undefined,
+      period: row.period,
+      isCurrent: row.is_current,
+      summary: row.summary,
+      highlights: row.highlights,
+      tags: row.tags,
+    }));
+  },
 };

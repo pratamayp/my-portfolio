@@ -85,7 +85,7 @@ export function Navbar({
           href="#hero"
           aria-label={`${brandName} — Back to top`}
           onClick={() => setMobileOpen(false)}
-          className="focus-visible:ring-ring/50 hover:bg-accent/70 inline-flex shrink-0 items-center gap-2.5 rounded-full px-2 py-1 transition-colors focus-visible:ring-3 focus-visible:outline-none"
+          className="focus-visible:ring-ring/50 inline-flex shrink-0 items-center gap-2.5 rounded-full px-2 py-1 focus-visible:ring-3 focus-visible:outline-none"
         >
           <BrandLogo className="w-5" />
           {activeLabel && (
