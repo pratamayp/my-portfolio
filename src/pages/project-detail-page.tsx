@@ -1,7 +1,7 @@
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 
-import { SectionContainer } from '@/components/atoms';
+import { GitHubIcon, SectionContainer } from '@/components/atoms';
 import { Footer } from '@/components/organisms';
 import { MainLayout } from '@/components/templates';
 import { Button } from '@/components/ui/button';
@@ -15,9 +15,12 @@ export default function ProjectDetailPage() {
     .getFeaturedProjects()
     .find((item) => item.slug === slug);
 
+  const hasLiveUrl = Boolean(project?.liveUrl && project.liveUrl !== '#');
+  const hasRepoUrl = Boolean(project?.repoUrl && project.repoUrl !== '#');
+
   return (
     <MainLayout>
-      <SectionContainer className="max-w-4xl pt-7 pb-20 md:pt-8 md:pb-28">
+      <SectionContainer className="max-w-6xl pt-7 pb-20 md:pt-8 md:pb-28">
         <div className="mb-6 flex items-center gap-3">
           <Button
             variant="ghost"
@@ -35,56 +38,137 @@ export default function ProjectDetailPage() {
 
         {project ? (
           <article className="space-y-8">
-            <header className="border-border/70 border-b pb-8">
-              <div className="text-muted-foreground flex flex-wrap items-center gap-3 font-mono text-xs uppercase">
-                <span>Dummy Project Detail</span>
-                {project.platform && <span>· {project.platform}</span>}
-                {project.year && <span>· {project.year}</span>}
-                {project.role && <span>· {project.role}</span>}
+            <header className="space-y-6">
+              <div className="space-y-3">
+                <h1 className="font-heading text-3xl font-bold tracking-tight md:text-5xl">
+                  {project.title}
+                </h1>
+                <p className="text-muted-foreground max-w-2xl font-sans text-base leading-relaxed md:text-lg">
+                  {project.summary}
+                </p>
               </div>
 
-              <h1 className="font-heading mt-3 text-3xl font-bold tracking-tight md:text-5xl">
-                {project.title}
-              </h1>
+              <dl className="border-border/70 grid grid-cols-2 gap-x-6 gap-y-4 border-y py-5 sm:grid-cols-3">
+                {project.role && (
+                  <div>
+                    <dt className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
+                      Role
+                    </dt>
+                    <dd className="text-foreground mt-1 font-sans text-sm font-medium">
+                      {project.role}
+                    </dd>
+                  </div>
+                )}
+                {project.platform && (
+                  <div>
+                    <dt className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
+                      Platform
+                    </dt>
+                    <dd className="text-foreground mt-1 font-sans text-sm font-medium">
+                      {project.platform}
+                    </dd>
+                  </div>
+                )}
+                {project.year && (
+                  <div>
+                    <dt className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
+                      Year
+                    </dt>
+                    <dd className="text-foreground mt-1 font-sans text-sm font-medium">
+                      {project.year}
+                    </dd>
+                  </div>
+                )}
+              </dl>
 
-              <p className="text-muted-foreground mt-4 font-sans text-base leading-relaxed md:text-lg">
-                {project.summary}
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <ul
+                  aria-label={`${project.title} technologies`}
+                  className="flex flex-wrap gap-2"
+                >
+                  {project.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="bg-secondary/15 text-secondary border-secondary/25 rounded-full border px-3 py-1 font-mono text-xs dark:text-emerald-400"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
 
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <li
-                    key={tag}
-                    className="bg-secondary/15 text-secondary border-secondary/25 rounded-full border px-3 py-1 font-mono text-xs dark:text-emerald-400"
-                  >
-                    {tag}
-                  </li>
-                ))}
-              </ul>
+                {(hasRepoUrl || hasLiveUrl) && (
+                  <div className="flex items-center gap-2">
+                    {hasRepoUrl && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        nativeButton={false}
+                        render={
+                          <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${project.title} source code on GitHub`}
+                          />
+                        }
+                      >
+                        <GitHubIcon
+                          data-icon="inline-start"
+                          aria-hidden="true"
+                        />
+                        <span>Code</span>
+                      </Button>
+                    )}
+                    {hasLiveUrl && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        nativeButton={false}
+                        className="group/link"
+                        render={
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          />
+                        }
+                      >
+                        <span>Visit live</span>
+                        <ArrowUpRight
+                          data-icon="inline-end"
+                          className="transition-transform duration-150 ease-out group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
+                      </Button>
+                    )}
+                  </div>
+                )}
+              </div>
             </header>
 
             {project.imageUrl && (
-              <div className="border-border/70 bg-muted/40 overflow-hidden rounded-2xl border">
-                <img
-                  src={project.imageUrl}
-                  alt={`${project.title} preview`}
-                  className="aspect-video w-full object-cover"
-                />
+              <div className="border-border/80 bg-accent/45 dark:bg-accent/25 rounded-3xl border p-1.5 sm:p-2">
+                <div className="border-border/60 bg-muted/40 overflow-hidden rounded-[1.125rem] border">
+                  <img
+                    src={project.imageUrl}
+                    alt={`${project.title} preview`}
+                    className="aspect-video w-full object-cover"
+                  />
+                </div>
               </div>
             )}
 
             <div className="border-border/70 bg-card text-card-foreground rounded-2xl border p-6 md:p-8">
               <p className="text-muted-foreground font-mono text-xs tracking-wider uppercase">
-                Placeholder Case Study
+                Case Study
               </p>
               <p className="text-muted-foreground mt-3 font-sans text-sm leading-relaxed md:text-base">
-                This is a dummy detail page for{' '}
+                Detailed breakdown for{' '}
                 <span className="text-foreground font-medium">
                   {project.title}
                 </span>{' '}
-                (slug: <code>{project.slug}</code>). Problem statement,
-                architecture notes, and visual walkthroughs can be added here
-                later.
+                — problem statement, architecture decisions, and visual
+                walkthroughs coming soon.
               </p>
             </div>
           </article>

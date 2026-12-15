@@ -18,6 +18,10 @@ export {
   PortfolioSectionSlot,
   type PortfolioSectionSlotProps,
 } from './portfolio-section-slot';
+export {
+  ProjectArchiveCard,
+  type ProjectArchiveCardProps,
+} from './project-archive-card';
 export { ProjectCard, type ProjectCardProps } from './project-card';
 export { TechStackSection } from './tech-stack-section';
 export { WorkExperienceSection } from './work-experience-section';
