@@ -76,6 +76,61 @@ export type Database = {
         };
         Relationships: [];
       };
+      projects: {
+        Row: {
+          created_at: string;
+          featured: boolean;
+          id: string;
+          image_url: string | null;
+          live_url: string | null;
+          platform: string | null;
+          repo_url: string | null;
+          role: string | null;
+          slug: string;
+          sort_order: number;
+          summary: string;
+          tags: string[];
+          title: string;
+          updated_at: string;
+          year: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          featured?: boolean;
+          id?: string;
+          image_url?: string | null;
+          live_url?: string | null;
+          platform?: string | null;
+          repo_url?: string | null;
+          role?: string | null;
+          slug: string;
+          sort_order?: number;
+          summary: string;
+          tags?: string[];
+          title: string;
+          updated_at?: string;
+          year?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          featured?: boolean;
+          id?: string;
+          image_url?: string | null;
+          live_url?: string | null;
+          platform?: string | null;
+          repo_url?: string | null;
+          role?: string | null;
+          slug?: string;
+          sort_order?: number;
+          summary?: string;
+          tags?: string[];
+          title?: string;
+          updated_at?: string;
+          year?: string | null;
+        };
+        Relationships: [];
+      };
       tech_stack: {
         Row: {
           category: string;
@@ -211,6 +266,61 @@ export type Database = {
           type?: string;
           updated_at?: string;
           user_id?: string;
+        };
+        Relationships: [];
+      };
+      work_experiences: {
+        Row: {
+          company: string;
+          company_url: string | null;
+          created_at: string;
+          employment_type: string | null;
+          highlights: string[];
+          id: string;
+          is_current: boolean;
+          location: string | null;
+          period: string;
+          role: string;
+          slug: string;
+          sort_order: number;
+          summary: string;
+          tags: string[];
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          company: string;
+          company_url?: string | null;
+          created_at?: string;
+          employment_type?: string | null;
+          highlights?: string[];
+          id?: string;
+          is_current?: boolean;
+          location?: string | null;
+          period: string;
+          role: string;
+          slug: string;
+          sort_order?: number;
+          summary: string;
+          tags?: string[];
+          updated_at?: string;
+        };
+        Update: {
+          company?: string;
+          company_url?: string | null;
+          created_at?: string;
+          employment_type?: string | null;
+          highlights?: string[];
+          id?: string;
+          is_current?: boolean;
+          location?: string | null;
+          period?: string;
+          role?: string;
+          slug?: string;
+          sort_order?: number;
+          summary?: string;
+          tags?: string[];
+          updated_at?: string;
         };
         Relationships: [];
       };

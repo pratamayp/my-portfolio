@@ -32,12 +32,14 @@ export function ProjectArchiveCard({
 
   return (
     <motion.article
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      initial={
+        prefersReducedMotion ? false : { opacity: 0, y: 36, scale: 0.96 }
+      }
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.2, margin: '0px 0px -60px 0px' }}
       transition={{
-        duration: 0.55,
-        delay: prefersReducedMotion ? 0 : Math.min(index * 0.06, 0.24),
+        duration: 0.7,
+        delay: prefersReducedMotion ? 0 : Math.min(index * 0.08, 0.24),
         ease: EASE_GLYPH,
       }}
       className={cn(
@@ -94,10 +96,10 @@ export function ProjectArchiveCard({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div className="flex items-center justify-between gap-3 pt-1">
             <ul
               aria-label={`${project.title} technologies`}
-              className="flex flex-wrap gap-1.5"
+              className="flex min-w-0 flex-1 flex-wrap gap-1.5"
             >
               {project.tags.map((tag) => (
                 <li
@@ -109,7 +111,7 @@ export function ProjectArchiveCard({
               ))}
             </ul>
 
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-3">
               {hasRepoUrl && (
                 <Button
                   variant="ghost"

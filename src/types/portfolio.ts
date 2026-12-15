@@ -38,10 +38,11 @@ export interface ProjectItem {
 }
 
 export type EmploymentType =
-  'Full-time' | 'Contract' | 'Part-time' | 'Freelance';
+  'Full-time' | 'Contract' | 'Part-time' | 'Freelance' | 'Internship';
 
 export interface ExperienceItem {
   id: string;
+  slug?: string;
   role: string;
   company: string;
   companyUrl?: string;

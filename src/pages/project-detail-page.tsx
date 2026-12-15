@@ -5,22 +5,24 @@ import { GitHubIcon, SectionContainer } from '@/components/atoms';
 import { Footer } from '@/components/organisms';
 import { MainLayout } from '@/components/templates';
 import { Button } from '@/components/ui/button';
+import { useProject } from '@/hooks';
 import { ROUTES } from '@/lib';
 import { portfolioService } from '@/services';
 
 export default function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { name, tagline } = portfolioService.getSiteProfile();
-  const project = portfolioService
-    .getFeaturedProjects()
-    .find((item) => item.slug === slug);
+  const { project, isLoading, error } = useProject(slug);
 
   const hasLiveUrl = Boolean(project?.liveUrl && project.liveUrl !== '#');
   const hasRepoUrl = Boolean(project?.repoUrl && project.repoUrl !== '#');
 
   return (
     <MainLayout>
-      <SectionContainer className="max-w-6xl pt-7 pb-20 md:pt-8 md:pb-28">
+      <SectionContainer
+        id="projects"
+        className="max-w-6xl pt-7 pb-20 md:pt-8 md:pb-28"
+      >
         <div className="mb-6 flex items-center gap-3">
           <Button
             variant="ghost"
@@ -36,7 +38,31 @@ export default function ProjectDetailPage() {
           </Button>
         </div>
 
-        {project ? (
+        {error ? (
+          <div
+            role="alert"
+            className="border-destructive/30 bg-destructive/5 text-destructive rounded-2xl border px-5 py-4 text-sm"
+          >
+            Unable to load project: {error}
+          </div>
+        ) : isLoading ? (
+          <div
+            aria-busy="true"
+            aria-label="Loading project details"
+            className="animate-pulse space-y-8"
+          >
+            <div className="space-y-4">
+              <div className="bg-muted/70 h-10 w-2/3 rounded" />
+              <div className="bg-muted/50 h-5 w-full max-w-2xl rounded" />
+              <div className="bg-muted/50 h-5 w-4/5 max-w-xl rounded" />
+            </div>
+            <div className="border-border/70 grid grid-cols-2 gap-6 border-y py-5 sm:grid-cols-3">
+              <div className="bg-muted/60 h-10 w-28 rounded" />
+              <div className="bg-muted/60 h-10 w-24 rounded" />
+              <div className="bg-muted/60 h-10 w-20 rounded" />
+            </div>
+          </div>
+        ) : project ? (
           <article className="space-y-8">
             <header className="space-y-6">
               <div className="space-y-3">
