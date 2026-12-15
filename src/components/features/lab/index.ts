@@ -3,3 +3,4 @@ export {
   default as ItalicSweepScrollText,
   type ItalicSweepScrollTextProps,
 } from './italic-sweep-scroll-text';
+export { LogoVariationsShowcase } from './logo-variations-showcase';

@@ -11,6 +11,7 @@ const InversionCircleDemo = lazy(() => import('@/pages/inversion-circle-demo'));
 const AnimatedWaveFooterDemo = lazy(
   () => import('@/pages/animated-wave-footer-demo')
 );
+const LogoVariationsDemo = lazy(() => import('@/pages/logo-variations-demo'));
 
 function RouteFallback() {
   return (
@@ -34,6 +35,10 @@ export function AppRouter() {
         <Route
           path={ROUTES.LAB_ANIMATED_WAVE_FOOTER}
           element={<AnimatedWaveFooterDemo />}
+        />
+        <Route
+          path={ROUTES.LAB_LOGO_VARIATIONS}
+          element={<LogoVariationsDemo />}
         />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

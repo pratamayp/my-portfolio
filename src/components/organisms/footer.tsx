@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useReducedMotion } from 'motion/react';
 
+import { BrandLogo } from '@/components/atoms';
 import { ROUTES } from '@/lib';
 
 import { FooterAmbientBackground } from './footer-ambient-background';
@@ -37,9 +38,12 @@ export function Footer({ ownerName, tagline }: FooterProps) {
       <div className="relative z-10 mx-auto max-w-6xl px-6 pt-28 pb-12 md:px-10 md:pt-36 md:pb-14">
         <div className="grid gap-10 sm:grid-cols-[1.5fr_1fr] sm:items-start">
           <div>
-            <p className="font-heading text-foreground text-xl font-bold tracking-tight">
-              {ownerName}
-            </p>
+            <div className="flex items-center gap-3">
+              <BrandLogo className="w-6" />
+              <p className="font-heading text-foreground text-xl font-bold tracking-tight">
+                {ownerName}
+              </p>
+            </div>
             {tagline && (
               <p className="text-muted-foreground mt-2.5 max-w-sm text-sm leading-relaxed">
                 {tagline}

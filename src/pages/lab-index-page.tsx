@@ -16,10 +16,11 @@ export default function LabIndexPage() {
               Reference Archive
             </span>
             <h1 className="font-heading mt-2 text-3xl font-bold md:text-4xl">
-              Motion &amp; Interaction Lab
+              Design &amp; Interaction Lab
             </h1>
             <p className="text-muted-foreground mt-2 text-sm md:text-base">
-              Isolated scroll and typography experiments kept for reference.
+              Isolated visual, brand, scroll, and typography experiments kept
+              for reference.
             </p>
           </div>
 

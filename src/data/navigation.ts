@@ -76,4 +76,12 @@ export const LAB_EXPERIMENTS: readonly LabExperimentMeta[] = [
     path: ROUTES.LAB_ANIMATED_WAVE_FOOTER,
     tags: ['SVG', 'Animation', 'Footer'],
   },
+  {
+    id: 'logo-variations',
+    title: 'Logo Theme Variations',
+    description:
+      'Color, outline, monochrome, gradient, and lockup explorations of the portfolio monogram in the Earth & Timber palette.',
+    path: ROUTES.LAB_LOGO_VARIATIONS,
+    tags: ['Brand', 'SVG', 'Theme'],
+  },
 ] as const;
