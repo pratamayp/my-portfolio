@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, FlaskConical } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
+import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/lib';
 
 export interface LabLayoutProps {
@@ -13,25 +14,22 @@ export interface LabLayoutProps {
  * Minimal floating navigation shell for `/lab/*` reference experiments.
  */
 export function LabLayout({ children, backToLab = true }: LabLayoutProps) {
+  const target = backToLab ? ROUTES.LAB : ROUTES.HOME;
+  const label = backToLab ? 'All Demos' : 'Portfolio';
+
   return (
     <div className="relative min-h-screen w-full">
       <div className="fixed top-6 left-6 z-20 flex items-center gap-2">
-        <Link
-          to={ROUTES.HOME}
-          className="border-border bg-card/85 text-card-foreground hover:border-primary/50 inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium shadow-xs backdrop-blur-sm transition"
+        <Button
+          variant="ghost"
+          size="sm"
+          nativeButton={false}
+          className="text-muted-foreground hover:text-foreground gap-1.5"
+          render={<Link to={target} state={{ restoreScroll: true }} />}
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
-          <span>Portfolio</span>
-        </Link>
-        {backToLab && (
-          <Link
-            to={ROUTES.LAB}
-            className="border-border bg-card/85 text-card-foreground hover:border-primary/50 inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium shadow-xs backdrop-blur-sm transition"
-          >
-            <FlaskConical className="size-4" aria-hidden="true" />
-            <span>All Demos</span>
-          </Link>
-        )}
+          <span>{label}</span>
+        </Button>
       </div>
 
       {children}
