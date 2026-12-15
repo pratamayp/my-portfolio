@@ -8,6 +8,7 @@ import {
   TECH_STACK_ITEMS,
   WORK_EXPERIENCES,
 } from '@/data';
+import { supabase } from '@/lib';
 import type {
   ExperienceItem,
   HeroContent,
@@ -16,13 +17,14 @@ import type {
   PortfolioSectionMeta,
   ProjectItem,
   SiteProfile,
+  TechCategory,
+  TechPlatform,
   TechStackItem,
 } from '@/types';
 
 /**
  * Data-access boundary for portfolio content.
- * Currently backed by static typed config in `@/data`;
- * designed to swap cleanly to Supabase queries in a later phase.
+ * Static typed config in `@/data` is progressively backed by Supabase queries.
  */
 export interface PortfolioRepository {
   getSiteProfile: () => SiteProfile;
@@ -33,6 +35,7 @@ export interface PortfolioRepository {
   getFeaturedProjects: () => readonly ProjectItem[];
   getExperienceList: () => readonly ExperienceItem[];
   getTechStack: () => readonly TechStackItem[];
+  fetchTechStack: () => Promise<readonly TechStackItem[]>;
   getProjects: () => Promise<readonly ProjectItem[]>;
   getExperiences: () => Promise<readonly ExperienceItem[]>;
 }
@@ -47,6 +50,28 @@ export const portfolioService: PortfolioRepository = {
     FEATURED_PROJECTS.filter((project) => project.featured !== false),
   getExperienceList: () => WORK_EXPERIENCES,
   getTechStack: () => TECH_STACK_ITEMS,
+  fetchTechStack: async () => {
+    const { data, error } = await supabase
+      .from('tech_stack')
+      .select('id, slug, name, role, icon_url, platforms, category, featured')
+      .order('sort_order', { ascending: true })
+      .order('name', { ascending: true });
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    return data.map((row) => ({
+      id: row.id,
+      slug: row.slug,
+      name: row.name,
+      role: row.role,
+      iconUrl: row.icon_url ?? undefined,
+      platforms: row.platforms as TechPlatform[],
+      category: row.category as TechCategory,
+      featured: row.featured,
+    }));
+  },
   getProjects: async () => FEATURED_PROJECTS,
   getExperiences: async () => WORK_EXPERIENCES,
 };
