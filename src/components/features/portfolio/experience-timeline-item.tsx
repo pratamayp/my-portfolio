@@ -27,23 +27,27 @@ export function ExperienceTimelineItem({
     .filter(Boolean)
     .join(' · ');
 
+  const baseDelay = prefersReducedMotion ? 0 : Math.min(index * 0.1, 0.3);
+
   return (
-    <motion.li
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{
-        duration: 0.55,
-        delay: prefersReducedMotion ? 0 : Math.min(index * 0.08, 0.24),
-        ease: EASE_GLYPH,
-      }}
+    <li
       className={cn(
         'group relative pl-8 md:grid md:grid-cols-[17rem_2rem_minmax(0,1fr)] md:items-start md:pl-0',
         className
       )}
     >
       {/* Left metadata rail */}
-      <div className="mb-3 flex flex-col gap-1 md:mb-0 md:pt-1 md:text-right">
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25, margin: '0px 0px -60px 0px' }}
+        transition={{
+          duration: 0.6,
+          delay: baseDelay,
+          ease: EASE_GLYPH,
+        }}
+        className="mb-3 flex flex-col gap-1 md:mb-0 md:pt-1 md:text-right"
+      >
         <div className="flex flex-wrap items-center gap-2 md:justify-end">
           <span className="text-primary font-mono text-xs font-medium">
             {experience.period}
@@ -74,7 +78,7 @@ export function ExperienceTimelineItem({
         {subMeta && (
           <p className="text-muted-foreground font-sans text-xs">{subMeta}</p>
         )}
-      </div>
+      </motion.div>
 
       {/* Center timeline node */}
       <div
@@ -92,7 +96,19 @@ export function ExperienceTimelineItem({
       </div>
 
       {/* Right editorial role card */}
-      <div className="border-border/80 bg-card/90 text-card-foreground group-hover:border-primary/40 rounded-2xl border p-5 shadow-xs transition-colors duration-300 md:p-6">
+      <motion.div
+        initial={
+          prefersReducedMotion ? false : { opacity: 0, y: 36, scale: 0.96 }
+        }
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.25, margin: '0px 0px -60px 0px' }}
+        transition={{
+          duration: 0.7,
+          delay: prefersReducedMotion ? 0 : baseDelay + 0.08,
+          ease: EASE_GLYPH,
+        }}
+        className="border-border/80 bg-card/90 text-card-foreground group-hover:border-primary/40 rounded-2xl border p-5 shadow-xs transition-colors duration-300 md:p-6"
+      >
         <h3 className="font-heading text-foreground text-lg leading-snug font-bold tracking-tight md:text-xl">
           {experience.role}
         </h3>
@@ -133,7 +149,7 @@ export function ExperienceTimelineItem({
             ))}
           </ul>
         )}
-      </div>
-    </motion.li>
+      </motion.div>
+    </li>
   );
 }

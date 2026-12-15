@@ -76,6 +76,61 @@ export type Database = {
         };
         Relationships: [];
       };
+      projects: {
+        Row: {
+          created_at: string;
+          featured: boolean;
+          id: string;
+          image_url: string | null;
+          live_url: string | null;
+          platform: string | null;
+          repo_url: string | null;
+          role: string | null;
+          slug: string;
+          sort_order: number;
+          summary: string;
+          tags: string[];
+          title: string;
+          updated_at: string;
+          year: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          featured?: boolean;
+          id?: string;
+          image_url?: string | null;
+          live_url?: string | null;
+          platform?: string | null;
+          repo_url?: string | null;
+          role?: string | null;
+          slug: string;
+          sort_order?: number;
+          summary: string;
+          tags?: string[];
+          title: string;
+          updated_at?: string;
+          year?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          featured?: boolean;
+          id?: string;
+          image_url?: string | null;
+          live_url?: string | null;
+          platform?: string | null;
+          repo_url?: string | null;
+          role?: string | null;
+          slug?: string;
+          sort_order?: number;
+          summary?: string;
+          tags?: string[];
+          title?: string;
+          updated_at?: string;
+          year?: string | null;
+        };
+        Relationships: [];
+      };
       tech_stack: {
         Row: {
           category: string;

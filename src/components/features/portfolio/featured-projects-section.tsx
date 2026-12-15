@@ -5,12 +5,13 @@ import { Link } from 'react-router-dom';
 import { SectionContainer } from '@/components/atoms';
 import { SectionHeader } from '@/components/molecules';
 import { Button } from '@/components/ui/button';
-import { ROUTES } from '@/lib';
-import { portfolioService } from '@/services';
+import { useProjects } from '@/hooks';
+import { ROUTES, cn } from '@/lib';
 
 import { ProjectCard } from './project-card';
 
 const EASE_GLYPH: [number, number, number, number] = [0.32, 0.72, 0, 1];
+const SKELETON_COUNT = 4;
 
 /**
  * Asymmetric 12-column bento span pattern (`7+5`, `5+7`) that collapses
@@ -28,12 +29,18 @@ function getBentoSpanClass(index: number, total: number): string {
 }
 
 /**
- * Second portfolio section showcasing featured projects in an asymmetric
- * Timber Bento grid aligned with the Hero's typography and pill-bar rhythm.
+ * Second portfolio section showcasing featured projects from Supabase in an
+ * asymmetric Timber Bento grid aligned with the Hero's typography and pill-bar rhythm.
  */
 export function FeaturedProjectsSection() {
   const prefersReducedMotion = useReducedMotion() ?? false;
-  const projects = portfolioService.getFeaturedProjects();
+  const {
+    items: projects,
+    isLoading,
+    error,
+  } = useProjects({
+    featuredOnly: true,
+  });
 
   return (
     <SectionContainer
@@ -46,20 +53,55 @@ export function FeaturedProjectsSection() {
         description="Selected interfaces and systems crafted across web, mobile, and desktop."
       />
 
-      <div className="mt-12 grid grid-cols-1 gap-5 md:mt-16 md:grid-cols-12 md:gap-6">
-        {projects.map((project, index) => {
-          const spanClass = getBentoSpanClass(index, projects.length);
-          return (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              isNarrow={spanClass === 'md:col-span-5'}
-              className={spanClass}
-            />
-          );
-        })}
-      </div>
+      {error ? (
+        <div
+          role="alert"
+          className="border-destructive/30 bg-destructive/5 text-destructive mt-12 rounded-2xl border px-5 py-4 text-sm md:mt-16"
+        >
+          Unable to load featured projects: {error}
+        </div>
+      ) : isLoading ? (
+        <div
+          aria-busy="true"
+          aria-label="Loading featured projects"
+          className="mt-12 grid grid-cols-1 gap-5 md:mt-16 md:grid-cols-12 md:gap-6"
+        >
+          {Array.from({ length: SKELETON_COUNT }, (_, index) => (
+            <div
+              key={index}
+              className={cn(
+                'border-border/60 bg-accent/35 rounded-3xl border p-1.5 sm:p-2',
+                getBentoSpanClass(index, SKELETON_COUNT)
+              )}
+            >
+              <div className="border-border/50 bg-card/60 flex h-107.5 animate-pulse flex-col justify-end rounded-[1.125rem] border p-5 md:h-115 md:p-6">
+                <div className="bg-muted/70 h-4 w-24 rounded" />
+                <div className="bg-muted/70 mt-3 h-6 w-2/3 rounded" />
+                <div className="bg-muted/50 mt-2.5 h-4 w-full rounded" />
+                <div className="mt-4 flex gap-2">
+                  <div className="bg-muted/60 h-5 w-16 rounded-full" />
+                  <div className="bg-muted/60 h-5 w-20 rounded-full" />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="mt-12 grid grid-cols-1 gap-5 md:mt-16 md:grid-cols-12 md:gap-6">
+          {projects.map((project, index) => {
+            const spanClass = getBentoSpanClass(index, projects.length);
+            return (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                isNarrow={spanClass === 'md:col-span-5'}
+                className={spanClass}
+              />
+            );
+          })}
+        </div>
+      )}
 
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}

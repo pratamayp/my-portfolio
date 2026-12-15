@@ -53,12 +53,14 @@ export function ProjectCard({
 
   return (
     <motion.article
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      initial={
+        prefersReducedMotion ? false : { opacity: 0, y: 36, scale: 0.96 }
+      }
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.25, margin: '0px 0px -60px 0px' }}
       transition={{
-        duration: 0.6,
-        delay: prefersReducedMotion ? 0 : index * 0.08,
+        duration: 0.7,
+        delay: prefersReducedMotion ? 0 : (index % 2) * 0.12,
         ease: EASE_GLYPH,
       }}
       tabIndex={0}
@@ -132,7 +134,7 @@ export function ProjectCard({
               ? cn(
                   'top-[calc(50%+1rem+1px)] gap-0.5 md:top-[calc(50%+1.125rem+1px)]',
                   !isNarrow &&
-                    'sm:flex-row sm:items-baseline sm:justify-between sm:gap-3'
+                    'sm:flex-row sm:items-center sm:justify-between sm:gap-3'
                 )
               : 'bottom-5 gap-1 md:bottom-6'
           )}
@@ -195,7 +197,7 @@ export function ProjectCard({
               className={cn(
                 'pointer-events-none invisible flex flex-col gap-0.5 select-none',
                 !isNarrow &&
-                  'sm:flex-row sm:items-baseline sm:justify-between sm:gap-3'
+                  'sm:flex-row sm:items-center sm:justify-between sm:gap-3'
               )}
             >
               <h3 className="font-heading text-lg leading-snug font-bold tracking-tight md:text-xl">

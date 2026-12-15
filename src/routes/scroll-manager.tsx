@@ -47,11 +47,55 @@ export function ScrollManager() {
     }
 
     if (hash) {
-      const target = document.getElementById(hash.slice(1));
-      if (target) {
-        target.scrollIntoView({ behavior: 'instant' });
-        return;
-      }
+      const targetId = hash.slice(1);
+      const scrollToTarget = () => {
+        const target = document.getElementById(targetId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'instant' });
+          return true;
+        }
+        return false;
+      };
+
+      scrollToTarget();
+
+      // Re-align while async sections above the target finish loading/resizing,
+      // but stop immediately if the user starts interacting or after 2.5s.
+      let isActive = true;
+      const cleanup = () => {
+        if (!isActive) return;
+        isActive = false;
+        resizeObserver.disconnect();
+        mutationObserver.disconnect();
+        window.clearTimeout(timeoutId);
+        window.removeEventListener('wheel', cleanup);
+        window.removeEventListener('touchstart', cleanup);
+        window.removeEventListener('pointerdown', cleanup);
+        window.removeEventListener('keydown', cleanup);
+      };
+
+      const resizeObserver = new ResizeObserver(() => {
+        if (isActive) scrollToTarget();
+      });
+      resizeObserver.observe(document.documentElement);
+
+      const mutationObserver = new MutationObserver(() => {
+        if (isActive && scrollToTarget()) {
+          mutationObserver.disconnect();
+        }
+      });
+      mutationObserver.observe(document.body, {
+        childList: true,
+        subtree: true,
+      });
+
+      const timeoutId = window.setTimeout(cleanup, 2500);
+      window.addEventListener('wheel', cleanup, { passive: true });
+      window.addEventListener('touchstart', cleanup, { passive: true });
+      window.addEventListener('pointerdown', cleanup, { passive: true });
+      window.addEventListener('keydown', cleanup, { passive: true });
+
+      return cleanup;
     }
 
     window.scrollTo({ top: 0, behavior: 'instant' });

@@ -17,6 +17,7 @@ import type {
   NavItem,
   PortfolioSectionMeta,
   ProjectItem,
+  ProjectPlatform,
   SiteProfile,
   TechCategory,
   TechPlatform,
@@ -37,8 +38,44 @@ export interface PortfolioRepository {
   getExperienceList: () => readonly ExperienceItem[];
   getTechStack: () => readonly TechStackItem[];
   fetchTechStack: () => Promise<readonly TechStackItem[]>;
-  getProjects: () => Promise<readonly ProjectItem[]>;
+  getProjects: (options?: {
+    featuredOnly?: boolean;
+  }) => Promise<readonly ProjectItem[]>;
+  getProjectBySlug: (slug: string) => Promise<ProjectItem | null>;
   getExperiences: () => Promise<readonly ExperienceItem[]>;
+}
+
+const PROJECT_SELECT_COLUMNS =
+  'id, slug, title, summary, platform, year, role, tags, image_url, repo_url, live_url, featured';
+
+function mapProjectRow(row: {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  platform: string | null;
+  year: string | null;
+  role: string | null;
+  tags: string[];
+  image_url: string | null;
+  repo_url: string | null;
+  live_url: string | null;
+  featured: boolean;
+}): ProjectItem {
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: row.title,
+    summary: row.summary,
+    platform: (row.platform as ProjectPlatform) ?? undefined,
+    year: row.year ?? undefined,
+    role: row.role ?? undefined,
+    tags: row.tags,
+    imageUrl: row.image_url ?? undefined,
+    repoUrl: row.repo_url ?? undefined,
+    liveUrl: row.live_url ?? undefined,
+    featured: row.featured,
+  };
 }
 
 export const portfolioService: PortfolioRepository = {
@@ -73,7 +110,38 @@ export const portfolioService: PortfolioRepository = {
       featured: row.featured,
     }));
   },
-  getProjects: async () => FEATURED_PROJECTS,
+  getProjects: async (options) => {
+    let query = supabase
+      .from('projects')
+      .select(PROJECT_SELECT_COLUMNS)
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: false });
+
+    if (options?.featuredOnly) {
+      query = query.eq('featured', true);
+    }
+
+    const { data, error } = await query;
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    return data.map(mapProjectRow);
+  },
+  getProjectBySlug: async (slug) => {
+    const { data, error } = await supabase
+      .from('projects')
+      .select(PROJECT_SELECT_COLUMNS)
+      .eq('slug', slug)
+      .maybeSingle();
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    return data ? mapProjectRow(data) : null;
+  },
   getExperiences: async () => {
     const { data, error } = await supabase
       .from('work_experiences')
