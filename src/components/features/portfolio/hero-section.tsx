@@ -1,5 +1,5 @@
 import { type CSSProperties, useRef } from 'react';
-import { Download } from 'lucide-react';
+import { Download, Mail } from 'lucide-react';
 import {
   motion,
   useReducedMotion,
@@ -157,6 +157,17 @@ export function HeroSection() {
             >
               <Download className="size-4" aria-hidden="true" />
               <span>Download Resume</span>
+            </Button>
+
+            <Button
+              variant="outline"
+              size="lg"
+              nativeButton={false}
+              className="gap-2 px-5"
+              render={<a href="#contact" />}
+            >
+              <Mail className="size-4" aria-hidden="true" />
+              <span>Contact</span>
             </Button>
 
             <div className="flex items-center gap-2.5">

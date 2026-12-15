@@ -10,7 +10,7 @@ const buttonVariants = cva(
         default:
           'bg-primary text-primary-foreground hover:bg-primary-hover border-transparent',
         outline:
-          'bg-card hover:border-primary hover:text-foreground aria-expanded:text-foreground dark:bg-card dark:hover:border-primary border-transparent shadow-xs hover:bg-[color-mix(in_oklch,var(--card),black_7%)] aria-expanded:bg-[color-mix(in_oklch,var(--card),black_7%)] dark:border-transparent dark:hover:bg-[color-mix(in_oklch,var(--card),black_24%)] dark:aria-expanded:bg-[color-mix(in_oklch,var(--card),black_24%)]',
+          'border-border hover:border-primary hover:text-foreground aria-expanded:text-foreground dark:border-border dark:hover:border-primary bg-transparent backdrop-blur-sm hover:bg-[color-mix(in_oklch,var(--background),black_7%)] aria-expanded:bg-[color-mix(in_oklch,var(--background),black_7%)] dark:bg-transparent dark:hover:bg-[color-mix(in_oklch,var(--background),black_25%)] dark:aria-expanded:bg-[color-mix(in_oklch,var(--background),black_25%)]',
         secondary:
           'bg-secondary text-secondary-foreground aria-expanded:bg-secondary aria-expanded:text-secondary-foreground border-transparent hover:bg-[color-mix(in_oklch,var(--secondary),black_14%)]',
         ghost:
