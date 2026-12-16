@@ -59,11 +59,11 @@ export function ContactSection() {
     >
       <motion.div
         initial={
-          prefersReducedMotion ? false : { opacity: 0, y: 36, scale: 0.96 }
+          prefersReducedMotion ? false : { opacity: 0, y: 24, scale: 0.98 }
         }
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.25, margin: '0px 0px -60px 0px' }}
-        transition={{ duration: 0.7, ease: EASE_GLYPH }}
+        viewport={{ once: true, amount: 0.08 }}
+        transition={{ duration: 0.55, ease: EASE_GLYPH }}
         className="border-border/80 bg-accent/45 dark:bg-accent/25 mx-auto max-w-4xl rounded-3xl border p-1.5 sm:p-2"
       >
         <div className="border-border/60 bg-card text-card-foreground flex flex-col items-center rounded-[1.125rem] border px-6 py-10 text-center shadow-[inset_0_1px_0_oklch(1_0_0/0.55)] md:px-12 md:py-14 dark:shadow-[inset_0_1px_0_oklch(1_0_0/0.06)]">

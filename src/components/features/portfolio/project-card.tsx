@@ -33,17 +33,29 @@ export function ProjectCard({
   const prefersReducedMotion = useReducedMotion() ?? false;
   const [isActive, setIsActive] = useState(false);
   const [isTouchOnly, setIsTouchOnly] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(min-width: 768px)').matches
+      : true
+  );
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const media = window.matchMedia('(hover: none)');
-    const sync = () => setIsTouchOnly(media.matches);
-    sync();
-    media.addEventListener('change', sync);
-    return () => media.removeEventListener('change', sync);
+    const touchMedia = window.matchMedia('(hover: none)');
+    const desktopMedia = window.matchMedia('(min-width: 768px)');
+    const syncTouch = () => setIsTouchOnly(touchMedia.matches);
+    const syncDesktop = () => setIsDesktop(desktopMedia.matches);
+    syncTouch();
+    syncDesktop();
+    touchMedia.addEventListener('change', syncTouch);
+    desktopMedia.addEventListener('change', syncDesktop);
+    return () => {
+      touchMedia.removeEventListener('change', syncTouch);
+      desktopMedia.removeEventListener('change', syncDesktop);
+    };
   }, []);
 
-  const isRevealed = isActive || isTouchOnly || !project.imageUrl;
+  const isRevealed = isActive || isTouchOnly || !project.imageUrl || !isDesktop;
   const hasLiveUrl = Boolean(project.liveUrl && project.liveUrl !== '#');
   const hasRepoUrl = Boolean(project.repoUrl && project.repoUrl !== '#');
   const metaParts = [project.platform, project.year].filter(Boolean);
@@ -56,13 +68,13 @@ export function ProjectCard({
   return (
     <motion.article
       initial={
-        prefersReducedMotion ? false : { opacity: 0, y: 36, scale: 0.96 }
+        prefersReducedMotion ? false : { opacity: 0, y: 24, scale: 0.98 }
       }
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.25, margin: '0px 0px -60px 0px' }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{
-        duration: 0.7,
-        delay: prefersReducedMotion ? 0 : (index % 2) * 0.12,
+        duration: 0.55,
+        delay: prefersReducedMotion ? 0 : (index % 2) * 0.08,
         ease: EASE_GLYPH,
       }}
       tabIndex={0}
@@ -85,13 +97,15 @@ export function ProjectCard({
         className
       )}
     >
-      <div className="border-border/60 bg-card text-card-foreground relative flex h-107.5 flex-col overflow-hidden rounded-[1.125rem] border shadow-[inset_0_1px_0_oklch(1_0_0/0.55)] md:h-115 dark:shadow-[inset_0_1px_0_oklch(1_0_0/0.06)]">
-        {/* Cover image: occupies 100% at rest and shrinks smoothly to ~50% on hover */}
+      <div className="border-border/60 bg-card text-card-foreground relative flex flex-col overflow-hidden rounded-[1.125rem] border shadow-[inset_0_1px_0_oklch(1_0_0/0.55)] md:h-115 dark:shadow-[inset_0_1px_0_oklch(1_0_0/0.06)]">
+        {/* Cover image: natural 16:10 on mobile; occupies 100% at rest and shrinks to 50% on hover on md+ */}
         <motion.div
           initial={false}
-          animate={{ height: isRevealed ? '50%' : '100%' }}
+          animate={{
+            height: isDesktop ? (isRevealed ? '50%' : '100%') : 'auto',
+          }}
           transition={transition}
-          className="bg-muted/40 relative w-full shrink-0 overflow-hidden"
+          className="bg-muted/40 relative aspect-16/10 w-full shrink-0 overflow-hidden md:aspect-auto"
         >
           <Link
             to={detailPath}
@@ -105,7 +119,7 @@ export function ProjectCard({
                 alt={`${project.title} cover`}
                 loading="lazy"
                 initial={false}
-                animate={{ scale: isRevealed ? 1.03 : 1 }}
+                animate={{ scale: isDesktop && isRevealed ? 1.03 : 1 }}
                 transition={transition}
                 className="h-full w-full object-cover"
               />
@@ -149,50 +163,52 @@ export function ProjectCard({
           </div>
         </motion.div>
 
-        {/* Morphing title & role: travels from the bottom of the cover to the middle details header */}
-        <motion.div
-          layout="position"
-          transition={transition}
-          className={cn(
-            'pointer-events-none absolute inset-x-5 z-10 flex flex-col md:inset-x-6',
-            isRevealed
-              ? cn(
-                  'top-[calc(50%+1rem+1px)] gap-0.5 md:top-[calc(50%+1.125rem+1px)]',
-                  !isNarrow &&
-                    'sm:flex-row sm:items-center sm:justify-between sm:gap-3'
-                )
-              : 'bottom-5 gap-1 md:bottom-6'
-          )}
-        >
-          <h3
+        {/* Morphing title & role (md+): travels from the bottom of the cover to the middle details header */}
+        {isDesktop && (
+          <motion.div
+            layout="position"
+            transition={transition}
             className={cn(
-              'font-heading w-fit text-lg leading-snug font-bold tracking-tight transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none md:text-xl',
-              isRevealed ? 'text-foreground' : 'text-white drop-shadow-xs'
+              'pointer-events-none absolute inset-x-5 z-10 flex flex-col md:inset-x-6',
+              isRevealed
+                ? cn(
+                    'top-[calc(50%+1rem+1px)] gap-0.5 md:top-[calc(50%+1.125rem+1px)]',
+                    !isNarrow &&
+                      'sm:flex-row sm:items-center sm:justify-between sm:gap-3'
+                  )
+                : 'bottom-5 gap-1 md:bottom-6'
             )}
           >
-            <Link
-              to={detailPath}
-              state={{ from: 'home' }}
-              className="hover:text-primary focus-visible:ring-ring/50 pointer-events-auto inline-block rounded-sm focus-visible:ring-2 focus-visible:outline-none"
-            >
-              {project.title}
-            </Link>
-          </h3>
-          {project.role && (
-            <span
+            <h3
               className={cn(
-                'shrink-0 font-mono transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
-                isRevealed
-                  ? 'text-muted-foreground text-[11px]'
-                  : 'text-xs text-white/75'
+                'font-heading w-fit text-lg leading-snug font-bold tracking-tight transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none md:text-xl',
+                isRevealed ? 'text-foreground' : 'text-white drop-shadow-xs'
               )}
             >
-              {project.role}
-            </span>
-          )}
-        </motion.div>
+              <Link
+                to={detailPath}
+                state={{ from: 'home' }}
+                className="hover:text-primary focus-visible:ring-ring/50 pointer-events-auto inline-block rounded-sm focus-visible:ring-2 focus-visible:outline-none"
+              >
+                {project.title}
+              </Link>
+            </h3>
+            {project.role && (
+              <span
+                className={cn(
+                  'shrink-0 font-mono transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
+                  isRevealed
+                    ? 'text-muted-foreground text-[11px]'
+                    : 'text-xs text-white/75'
+                )}
+              >
+                {project.role}
+              </span>
+            )}
+          </motion.div>
+        )}
 
-        {/* Details panel: revealed smoothly in the lower ~42% */}
+        {/* Details panel: always visible on mobile; revealed smoothly on md+ */}
         <motion.div
           initial={false}
           animate={{
@@ -204,36 +220,55 @@ export function ProjectCard({
               ? { duration: 0 }
               : {
                   duration: 0.42,
-                  delay: isRevealed ? 0.08 : 0,
+                  delay: isRevealed && isDesktop ? 0.08 : 0,
                   ease: EASE_GLYPH,
                 }
           }
           aria-hidden={!isRevealed}
-          className="border-border/50 flex min-h-0 flex-1 flex-col justify-between gap-2.5 border-t px-5 py-4 md:px-6 md:py-4.5"
+          className="border-border/50 flex min-h-0 flex-1 flex-col justify-between gap-4 border-t p-5 md:gap-2.5 md:px-6 md:py-4.5"
         >
-          <div className="flex flex-col gap-1.5">
-            <div
-              aria-hidden="true"
-              className={cn(
-                'pointer-events-none invisible flex flex-col gap-0.5 select-none',
-                !isNarrow &&
-                  'sm:flex-row sm:items-center sm:justify-between sm:gap-3'
-              )}
-            >
-              <h3 className="font-heading text-lg leading-snug font-bold tracking-tight md:text-xl">
-                {project.title}
-              </h3>
-              {project.role && (
-                <span className="shrink-0 font-mono text-[11px]">
-                  {project.role}
-                </span>
-              )}
-            </div>
+          <div className="flex flex-col gap-2 md:gap-1.5">
+            {isDesktop ? (
+              <div
+                aria-hidden="true"
+                className={cn(
+                  'pointer-events-none invisible flex flex-col gap-0.5 select-none',
+                  !isNarrow &&
+                    'sm:flex-row sm:items-center sm:justify-between sm:gap-3'
+                )}
+              >
+                <h3 className="font-heading text-lg leading-snug font-bold tracking-tight md:text-xl">
+                  {project.title}
+                </h3>
+                {project.role && (
+                  <span className="shrink-0 font-mono text-[11px]">
+                    {project.role}
+                  </span>
+                )}
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="font-heading text-foreground text-lg leading-snug font-bold tracking-tight">
+                  <Link
+                    to={detailPath}
+                    state={{ from: 'home' }}
+                    className="hover:text-primary focus-visible:ring-ring/50 rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                  >
+                    {project.title}
+                  </Link>
+                </h3>
+                {project.role && (
+                  <span className="text-muted-foreground shrink-0 font-mono text-[11px]">
+                    {project.role}
+                  </span>
+                )}
+              </div>
+            )}
 
             <p
               className={cn(
                 'text-muted-foreground font-sans text-sm leading-relaxed',
-                isNarrow ? 'line-clamp-2' : 'line-clamp-5'
+                isNarrow ? 'md:line-clamp-2' : 'md:line-clamp-5'
               )}
             >
               {project.summary}

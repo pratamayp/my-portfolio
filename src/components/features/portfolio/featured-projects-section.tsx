@@ -74,7 +74,7 @@ export function FeaturedProjectsSection() {
                 getBentoSpanClass(index, SKELETON_COUNT)
               )}
             >
-              <div className="border-border/50 bg-card/60 flex h-107.5 animate-pulse flex-col justify-end rounded-[1.125rem] border p-5 md:h-115 md:p-6">
+              <div className="border-border/50 bg-card/60 flex min-h-96 animate-pulse flex-col justify-end rounded-[1.125rem] border p-5 md:h-115 md:p-6">
                 <div className="bg-muted/70 h-4 w-24 rounded" />
                 <div className="bg-muted/70 mt-3 h-6 w-2/3 rounded" />
                 <div className="bg-muted/50 mt-2.5 h-4 w-full rounded" />
@@ -106,8 +106,8 @@ export function FeaturedProjectsSection() {
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.5, delay: 0.15, ease: EASE_GLYPH }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.45, delay: 0.08, ease: EASE_GLYPH }}
         className="mt-12 flex justify-center"
       >
         <Button

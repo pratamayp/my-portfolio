@@ -27,7 +27,7 @@ export function ExperienceTimelineItem({
     .filter(Boolean)
     .join(' · ');
 
-  const baseDelay = prefersReducedMotion ? 0 : Math.min(index * 0.1, 0.3);
+  const baseDelay = prefersReducedMotion ? 0 : Math.min(index * 0.05, 0.15);
 
   return (
     <li
@@ -38,11 +38,11 @@ export function ExperienceTimelineItem({
     >
       {/* Left metadata rail */}
       <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25, margin: '0px 0px -60px 0px' }}
+        viewport={{ once: true, amount: 0.05 }}
         transition={{
-          duration: 0.6,
+          duration: 0.5,
           delay: baseDelay,
           ease: EASE_GLYPH,
         }}
@@ -98,13 +98,13 @@ export function ExperienceTimelineItem({
       {/* Right editorial role card */}
       <motion.div
         initial={
-          prefersReducedMotion ? false : { opacity: 0, y: 36, scale: 0.96 }
+          prefersReducedMotion ? false : { opacity: 0, y: 24, scale: 0.98 }
         }
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.25, margin: '0px 0px -60px 0px' }}
+        viewport={{ once: true, amount: 0.05 }}
         transition={{
-          duration: 0.7,
-          delay: prefersReducedMotion ? 0 : baseDelay + 0.08,
+          duration: 0.55,
+          delay: prefersReducedMotion ? 0 : baseDelay + 0.06,
           ease: EASE_GLYPH,
         }}
         className="border-border/80 bg-card/90 text-card-foreground group-hover:border-primary/40 rounded-2xl border p-5 shadow-xs transition-colors duration-300 md:p-6"

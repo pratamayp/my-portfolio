@@ -56,7 +56,7 @@ export function TechStackSection() {
               initial={
                 prefersReducedMotion
                   ? false
-                  : { opacity: 0, y: 28, scale: 0.94 }
+                  : { opacity: 0, y: 20, scale: 0.96 }
               }
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               whileHover={
@@ -69,12 +69,11 @@ export function TechStackSection() {
               }
               viewport={{
                 once: true,
-                amount: 0.25,
-                margin: '0px 0px -60px 0px',
+                amount: 0.05,
               }}
               transition={{
-                duration: 0.55,
-                delay: prefersReducedMotion ? 0 : Math.min(index * 0.045, 0.32),
+                duration: 0.45,
+                delay: prefersReducedMotion ? 0 : Math.min(index * 0.03, 0.18),
                 ease: EASE_GLYPH,
               }}
               className="border-border/80 bg-card/95 text-card-foreground hover:border-primary/40 flex w-[calc((100%-0.75rem)/2)] items-center gap-2 rounded-2xl border p-4 shadow-xs transition-colors duration-200 sm:w-[calc((100%-1.5rem)/3)] md:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]"
