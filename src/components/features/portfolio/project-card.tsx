@@ -8,6 +8,8 @@ import { Button } from '@/components/ui/button';
 import { ROUTES, cn } from '@/lib';
 import type { ProjectItem } from '@/types';
 
+import { ProjectImagePlaceholder } from './project-image-placeholder';
+
 const EASE_GLYPH: [number, number, number, number] = [0.32, 0.72, 0, 1];
 
 export interface ProjectCardProps {
@@ -91,17 +93,26 @@ export function ProjectCard({
           transition={transition}
           className="bg-muted/40 relative w-full shrink-0 overflow-hidden"
         >
-          {project.imageUrl && (
-            <motion.img
-              src={project.imageUrl}
-              alt={`${project.title} cover`}
-              loading="lazy"
-              initial={false}
-              animate={{ scale: isRevealed ? 1.03 : 1 }}
-              transition={transition}
-              className="h-full w-full object-cover"
-            />
-          )}
+          <Link
+            to={detailPath}
+            state={{ from: 'home' }}
+            aria-label={`Open ${project.title} details`}
+            className="block h-full w-full focus-visible:outline-none"
+          >
+            {project.imageUrl ? (
+              <motion.img
+                src={project.imageUrl}
+                alt={`${project.title} cover`}
+                loading="lazy"
+                initial={false}
+                animate={{ scale: isRevealed ? 1.03 : 1 }}
+                transition={transition}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <ProjectImagePlaceholder />
+            )}
+          </Link>
 
           <motion.div
             aria-hidden="true"
@@ -139,27 +150,22 @@ export function ProjectCard({
               : 'bottom-5 gap-1 md:bottom-6'
           )}
         >
-          <motion.h3
-            layout="position"
-            transition={transition}
+          <h3
             className={cn(
               'font-heading w-fit text-lg leading-snug font-bold tracking-tight transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none md:text-xl',
               isRevealed ? 'text-foreground' : 'text-white drop-shadow-xs'
             )}
           >
-            <motion.span
-              initial={false}
-              animate={{ scale: isRevealed ? 1 : 1.08 }}
-              transition={transition}
-              className="inline-block origin-left"
+            <Link
+              to={detailPath}
+              state={{ from: 'home' }}
+              className="hover:text-primary focus-visible:ring-ring/50 pointer-events-auto inline-block rounded-sm focus-visible:ring-2 focus-visible:outline-none"
             >
               {project.title}
-            </motion.span>
-          </motion.h3>
+            </Link>
+          </h3>
           {project.role && (
-            <motion.span
-              layout="position"
-              transition={transition}
+            <span
               className={cn(
                 'shrink-0 font-mono transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none',
                 isRevealed
@@ -168,7 +174,7 @@ export function ProjectCard({
               )}
             >
               {project.role}
-            </motion.span>
+            </span>
           )}
         </motion.div>
 
@@ -215,10 +221,18 @@ export function ProjectCard({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div
+            className={cn(
+              'flex flex-wrap items-center justify-between gap-2.5',
+              !isNarrow && 'sm:flex-nowrap sm:gap-4'
+            )}
+          >
             <ul
               aria-label={`${project.title} technologies`}
-              className="flex flex-wrap gap-1.5"
+              className={cn(
+                'flex flex-wrap gap-1.5',
+                !isNarrow && 'sm:min-w-0 sm:flex-1'
+              )}
             >
               {project.tags.map((tag) => (
                 <li
@@ -231,7 +245,10 @@ export function ProjectCard({
             </ul>
 
             <div
-              className="flex items-center gap-2"
+              className={cn(
+                'flex items-center gap-2',
+                !isNarrow && 'sm:shrink-0'
+              )}
               onClick={(event) => event.stopPropagation()}
             >
               {hasRepoUrl && (
@@ -276,8 +293,9 @@ export function ProjectCard({
               )}
               <Link
                 to={detailPath}
+                state={{ from: 'home' }}
                 aria-label={`View details for ${project.title}`}
-                className="group/detail text-primary hover:text-primary/85 focus-visible:ring-ring/50 inline-flex items-center gap-1 rounded-sm font-sans text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                className="group/detail text-primary hover:text-primary/85 focus-visible:ring-ring/50 inline-flex shrink-0 items-center gap-1 rounded-sm font-sans text-sm font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none"
               >
                 <span className="underline-offset-4 group-hover/detail:underline">
                   View details

@@ -11,12 +11,14 @@ const scrollPositions = new Map<string, number>();
  * Manages scroll position across client-side route transitions:
  * - Forward (`PUSH`/`REPLACE`) navigations start at the top (or `#hash` target).
  * - Back/forward (`POP`) or links with `state={{ restoreScroll: true }}`
- *   restore the last recorded scroll offset for that pathname.
+ *   restore the last recorded scroll offset for that pathname, re-aligning
+ *   via ResizeObserver while async data finishes loading.
  */
 export function ScrollManager() {
   const { pathname, hash, state } = useLocation();
   const navigationType = useNavigationType();
   const currentPathRef = useRef(pathname);
+  const isRestoringRef = useRef(false);
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
@@ -24,6 +26,7 @@ export function ScrollManager() {
     }
 
     const handleScroll = () => {
+      if (isRestoringRef.current) return;
       scrollPositions.set(currentPathRef.current, window.scrollY);
     };
 
@@ -41,8 +44,43 @@ export function ScrollManager() {
     if (shouldRestore) {
       const savedY = scrollPositions.get(pathname);
       if (savedY !== undefined) {
+        isRestoringRef.current = true;
         window.scrollTo({ top: savedY, behavior: 'instant' });
-        return;
+
+        if (Math.abs(window.scrollY - savedY) <= 1) {
+          isRestoringRef.current = false;
+          return;
+        }
+
+        let isActive = true;
+        const cleanup = () => {
+          if (!isActive) return;
+          isActive = false;
+          isRestoringRef.current = false;
+          resizeObserver.disconnect();
+          window.clearTimeout(timeoutId);
+          window.removeEventListener('wheel', cleanup);
+          window.removeEventListener('touchstart', cleanup);
+          window.removeEventListener('pointerdown', cleanup);
+          window.removeEventListener('keydown', cleanup);
+        };
+
+        const resizeObserver = new ResizeObserver(() => {
+          if (!isActive) return;
+          window.scrollTo({ top: savedY, behavior: 'instant' });
+          if (Math.abs(window.scrollY - savedY) <= 1) {
+            cleanup();
+          }
+        });
+        resizeObserver.observe(document.documentElement);
+
+        const timeoutId = window.setTimeout(cleanup, 2500);
+        window.addEventListener('wheel', cleanup, { passive: true });
+        window.addEventListener('touchstart', cleanup, { passive: true });
+        window.addEventListener('pointerdown', cleanup, { passive: true });
+        window.addEventListener('keydown', cleanup, { passive: true });
+
+        return cleanup;
       }
     }
 

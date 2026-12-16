@@ -80,6 +80,7 @@ export type Database = {
         Row: {
           created_at: string;
           featured: boolean;
+          gallery_images: string[];
           id: string;
           image_url: string | null;
           live_url: string | null;
@@ -98,6 +99,7 @@ export type Database = {
         Insert: {
           created_at?: string;
           featured?: boolean;
+          gallery_images?: string[];
           id?: string;
           image_url?: string | null;
           live_url?: string | null;
@@ -115,6 +117,7 @@ export type Database = {
         Update: {
           created_at?: string;
           featured?: boolean;
+          gallery_images?: string[];
           id?: string;
           image_url?: string | null;
           live_url?: string | null;

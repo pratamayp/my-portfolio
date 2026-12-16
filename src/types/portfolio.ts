@@ -32,6 +32,7 @@ export interface ProjectItem {
   role?: string;
   tags: readonly string[];
   imageUrl?: string;
+  galleryImages?: readonly string[];
   repoUrl?: string;
   liveUrl?: string;
   featured?: boolean;
