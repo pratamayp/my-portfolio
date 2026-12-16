@@ -152,23 +152,23 @@ export function Navbar({
               mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
             }
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="text-foreground hover:bg-accent/70 focus-visible:ring-ring/50 relative inline-flex size-8 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:ring-3 focus-visible:outline-none md:hidden"
+            className="text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 relative inline-flex size-8 cursor-pointer items-center justify-center rounded-full bg-transparent transition-colors focus-visible:ring-3 focus-visible:outline-none md:hidden"
           >
             <span
               className={cn(
-                'bg-foreground absolute h-0.5 w-4 rounded-full transition-transform duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]',
+                'absolute h-0.5 w-4 rounded-full bg-current transition-transform duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]',
                 mobileOpen ? 'translate-y-0 rotate-45' : '-translate-y-1.5'
               )}
             />
             <span
               className={cn(
-                'bg-foreground absolute h-0.5 w-4 rounded-full transition-all duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]',
+                'absolute h-0.5 w-4 rounded-full bg-current transition-all duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]',
                 mobileOpen ? 'scale-x-0 opacity-0' : 'scale-x-100 opacity-100'
               )}
             />
             <span
               className={cn(
-                'bg-foreground absolute h-0.5 w-4 rounded-full transition-transform duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]',
+                'absolute h-0.5 w-4 rounded-full bg-current transition-transform duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]',
                 mobileOpen ? 'translate-y-0 -rotate-45' : 'translate-y-1.5'
               )}
             />

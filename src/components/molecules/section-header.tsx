@@ -31,10 +31,10 @@ export function SectionHeader({
 
   return (
     <motion.header
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.6, ease: EASE_GLYPH }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.5, ease: EASE_GLYPH }}
       className={cn(
         'relative mx-auto flex max-w-2xl flex-col items-center text-center',
         className
