@@ -7,7 +7,8 @@ export const SITE_PROFILE: SiteProfile = {
     'Frontend Engineer crafting clean code and seamless interfaces across web, mobile, and desktop.',
   email: 'yogapr.dev@gmail.com',
   githubUrl: 'https://github.com/pratamayp/',
-  resumeUrl: '#',
+  resumeUrl:
+    'https://lweeelcsvmffwpqlkvdx.supabase.co/storage/v1/object/public/assets/docs/YOGA-PRATAMA_ATS_CV_2026.pdf',
   socials: [
     {
       label: 'GitHub',

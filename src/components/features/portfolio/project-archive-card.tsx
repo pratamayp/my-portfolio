@@ -7,11 +7,13 @@ import { Button } from '@/components/ui/button';
 import { ROUTES, cn } from '@/lib';
 import type { ProjectItem } from '@/types';
 
+import { ProjectImagePlaceholder } from './project-image-placeholder';
+
 const EASE_GLYPH: [number, number, number, number] = [0.32, 0.72, 0, 1];
 
 export interface ProjectArchiveCardProps {
   project: ProjectItem;
-  index: number;
+  index?: number;
   className?: string;
 }
 
@@ -21,7 +23,7 @@ export interface ProjectArchiveCardProps {
  */
 export function ProjectArchiveCard({
   project,
-  index,
+  index = 0,
   className,
 }: ProjectArchiveCardProps) {
   const prefersReducedMotion = useReducedMotion() ?? false;
@@ -33,13 +35,13 @@ export function ProjectArchiveCard({
   return (
     <motion.article
       initial={
-        prefersReducedMotion ? false : { opacity: 0, y: 36, scale: 0.96 }
+        prefersReducedMotion ? false : { opacity: 0, y: 24, scale: 0.98 }
       }
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.2, margin: '0px 0px -60px 0px' }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{
-        duration: 0.7,
-        delay: prefersReducedMotion ? 0 : Math.min(index * 0.08, 0.24),
+        duration: 0.45,
+        delay: prefersReducedMotion ? 0 : (index % 3) * 0.07,
         ease: EASE_GLYPH,
       }}
       className={cn(
@@ -51,16 +53,19 @@ export function ProjectArchiveCard({
         {/* Left: Cover image */}
         <Link
           to={detailPath}
+          state={{ from: 'projects' }}
           aria-label={`Open ${project.title} details`}
           className="bg-muted/40 relative aspect-16/10 w-full overflow-hidden md:col-span-5 md:aspect-auto md:min-h-64"
         >
-          {project.imageUrl && (
+          {project.imageUrl ? (
             <img
               src={project.imageUrl}
               alt={`${project.title} cover`}
               loading="lazy"
               className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
+          ) : (
+            <ProjectImagePlaceholder />
           )}
 
           {metaParts.length > 0 && (
@@ -79,6 +84,7 @@ export function ProjectArchiveCard({
               <h2 className="font-heading text-xl leading-snug font-bold tracking-tight md:text-2xl">
                 <Link
                   to={detailPath}
+                  state={{ from: 'projects' }}
                   className="hover:text-primary focus-visible:ring-ring/50 rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
                 >
                   {project.title}
@@ -154,6 +160,7 @@ export function ProjectArchiveCard({
               )}
               <Link
                 to={detailPath}
+                state={{ from: 'projects' }}
                 aria-label={`View details for ${project.title}`}
                 className="group/detail text-primary hover:text-primary/85 focus-visible:ring-ring/50 inline-flex items-center gap-1 rounded-sm font-sans text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
               >

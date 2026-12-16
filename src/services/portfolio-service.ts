@@ -46,7 +46,7 @@ export interface PortfolioRepository {
 }
 
 const PROJECT_SELECT_COLUMNS =
-  'id, slug, title, summary, platform, year, role, tags, image_url, repo_url, live_url, featured';
+  'id, slug, title, summary, platform, year, role, tags, image_url, gallery_images, repo_url, live_url, featured';
 
 function mapProjectRow(row: {
   id: string;
@@ -58,6 +58,7 @@ function mapProjectRow(row: {
   role: string | null;
   tags: string[];
   image_url: string | null;
+  gallery_images: string[];
   repo_url: string | null;
   live_url: string | null;
   featured: boolean;
@@ -72,6 +73,7 @@ function mapProjectRow(row: {
     role: row.role ?? undefined,
     tags: row.tags,
     imageUrl: row.image_url ?? undefined,
+    galleryImages: row.gallery_images,
     repoUrl: row.repo_url ?? undefined,
     liveUrl: row.live_url ?? undefined,
     featured: row.featured,

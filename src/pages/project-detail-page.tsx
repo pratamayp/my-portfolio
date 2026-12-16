@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 
 import { GitHubIcon, SectionContainer } from '@/components/atoms';
 import { Footer } from '@/components/organisms';
@@ -11,6 +11,12 @@ import { portfolioService } from '@/services';
 
 export default function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
+  const location = useLocation();
+  const from = (location.state as { from?: 'home' | 'projects' } | null)?.from;
+  const isFromHome = from === 'home';
+  const backTarget = isFromHome ? ROUTES.HOME : ROUTES.PROJECTS;
+  const backLabel = isFromHome ? 'Back to Home' : 'All Projects';
+
   const { name, tagline } = portfolioService.getSiteProfile();
   const { project, isLoading, error } = useProject(slug);
 
@@ -29,12 +35,10 @@ export default function ProjectDetailPage() {
             size="sm"
             nativeButton={false}
             className="text-muted-foreground hover:text-foreground -ml-2.5 gap-1.5"
-            render={
-              <Link to={ROUTES.PROJECTS} state={{ restoreScroll: true }} />
-            }
+            render={<Link to={backTarget} state={{ restoreScroll: true }} />}
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
-            <span>All Projects</span>
+            <span>{backLabel}</span>
           </Button>
         </div>
 
@@ -51,15 +55,39 @@ export default function ProjectDetailPage() {
             aria-label="Loading project details"
             className="animate-pulse space-y-8"
           >
-            <div className="space-y-4">
-              <div className="bg-muted/70 h-10 w-2/3 rounded" />
-              <div className="bg-muted/50 h-5 w-full max-w-2xl rounded" />
-              <div className="bg-muted/50 h-5 w-4/5 max-w-xl rounded" />
+            <div className="space-y-6">
+              <div className="space-y-3">
+                <div className="bg-muted/70 h-10 w-2/3 rounded-lg md:h-12" />
+                <div className="bg-muted/50 h-5 w-full max-w-2xl rounded" />
+                <div className="bg-muted/50 h-5 w-4/5 max-w-xl rounded" />
+              </div>
+
+              <div className="border-border/70 grid grid-cols-2 gap-x-6 gap-y-4 border-y py-5 sm:grid-cols-3">
+                {Array.from({ length: 3 }, (_, index) => (
+                  <div key={index} className="space-y-2">
+                    <div className="bg-muted/50 h-3 w-16 rounded" />
+                    <div className="bg-muted/70 h-4 w-28 rounded" />
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap gap-2">
+                  <div className="bg-muted/60 h-7 w-20 rounded-full" />
+                  <div className="bg-muted/60 h-7 w-24 rounded-full" />
+                  <div className="bg-muted/60 h-7 w-18 rounded-full" />
+                  <div className="bg-muted/60 h-7 w-22 rounded-full" />
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="bg-muted/60 h-8 w-20 rounded-md" />
+                  <div className="bg-muted/60 h-8 w-24 rounded-md" />
+                </div>
+              </div>
             </div>
-            <div className="border-border/70 grid grid-cols-2 gap-6 border-y py-5 sm:grid-cols-3">
-              <div className="bg-muted/60 h-10 w-28 rounded" />
-              <div className="bg-muted/60 h-10 w-24 rounded" />
-              <div className="bg-muted/60 h-10 w-20 rounded" />
+
+            {/* Cover image skeleton matching the double-bezel frame */}
+            <div className="border-border/80 bg-accent/45 dark:bg-accent/25 rounded-3xl border p-1.5 sm:p-2">
+              <div className="border-border/60 bg-muted/50 aspect-video w-full rounded-[1.125rem] border" />
             </div>
           </div>
         ) : project ? (
@@ -184,19 +212,33 @@ export default function ProjectDetailPage() {
               </div>
             )}
 
-            <div className="border-border/70 bg-card text-card-foreground rounded-2xl border p-6 md:p-8">
-              <p className="text-muted-foreground font-mono text-xs tracking-wider uppercase">
-                Case Study
-              </p>
-              <p className="text-muted-foreground mt-3 font-sans text-sm leading-relaxed md:text-base">
-                Detailed breakdown for{' '}
-                <span className="text-foreground font-medium">
-                  {project.title}
-                </span>{' '}
-                — problem statement, architecture decisions, and visual
-                walkthroughs coming soon.
-              </p>
-            </div>
+            {project.galleryImages && project.galleryImages.length > 0 && (
+              <section
+                aria-label={`${project.title} gallery`}
+                className="space-y-4"
+              >
+                <h2 className="text-muted-foreground font-mono text-xs tracking-wider uppercase">
+                  Gallery
+                </h2>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {project.galleryImages.map((imageUrl, index) => (
+                    <div
+                      key={`${imageUrl}-${index}`}
+                      className="border-border/80 bg-accent/45 dark:bg-accent/25 rounded-2xl border p-1.5"
+                    >
+                      <div className="border-border/60 bg-muted/40 overflow-hidden rounded-xl border">
+                        <img
+                          src={imageUrl}
+                          alt={`${project.title} screenshot ${index + 1}`}
+                          loading="lazy"
+                          className="aspect-video w-full object-cover"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
           </article>
         ) : (
           <div className="border-border/70 bg-card rounded-2xl border p-8 text-center">

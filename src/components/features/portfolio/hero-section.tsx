@@ -1,5 +1,5 @@
 import { type CSSProperties, useRef } from 'react';
-import { Download, Mail } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import {
   motion,
   useReducedMotion,
@@ -154,12 +154,14 @@ export function HeroSection() {
               render={
                 <a
                   href={resumeUrl}
-                  {...(resumeUrl !== '#' ? { download: true } : {})}
+                  {...(resumeUrl !== '#'
+                    ? { target: '_blank', rel: 'noopener noreferrer' }
+                    : {})}
                 />
               }
             >
-              <Download className="size-4" aria-hidden="true" />
-              <span>Download Resume</span>
+              <span>View Resume</span>
+              <ArrowUpRight className="size-4" aria-hidden="true" />
             </Button>
 
             <Button
