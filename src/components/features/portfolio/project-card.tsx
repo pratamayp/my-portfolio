@@ -126,6 +126,20 @@ export function ProjectCard({
             className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/85 via-black/40 to-transparent"
           />
 
+          {project.imageUrl && (
+            <motion.div
+              aria-hidden="true"
+              initial={false}
+              animate={{ opacity: isRevealed ? 1 : 0 }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.5, ease: 'easeInOut' }
+              }
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/35 via-black/15 to-transparent"
+            />
+          )}
+
           <div className="pointer-events-none absolute inset-x-4 top-4 flex items-center justify-between gap-2">
             {metaParts.length > 0 && (
               <div className="border-border/60 bg-card/85 text-card-foreground inline-flex items-center rounded-full border px-3 py-1 font-sans text-xs font-medium tracking-wide shadow-xs backdrop-blur-xs">
@@ -216,7 +230,12 @@ export function ProjectCard({
               )}
             </div>
 
-            <p className="text-muted-foreground line-clamp-2 font-sans text-sm leading-relaxed">
+            <p
+              className={cn(
+                'text-muted-foreground font-sans text-sm leading-relaxed',
+                isNarrow ? 'line-clamp-2' : 'line-clamp-5'
+              )}
+            >
               {project.summary}
             </p>
           </div>
