@@ -137,26 +137,21 @@ export function ProjectArchiveCard({
                 </Button>
               )}
               {hasLiveUrl && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  nativeButton={false}
-                  className="group/link"
-                  render={
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    />
-                  }
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit ${project.title} live site`}
+                  className="group/link text-foreground hover:text-foreground/80 focus-visible:ring-ring/50 inline-flex shrink-0 items-center gap-1 rounded-sm font-sans text-sm font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none"
                 >
-                  <span>Visit</span>
+                  <span className="underline-offset-4 group-hover/link:underline">
+                    Visit
+                  </span>
                   <ArrowUpRight
-                    data-icon="inline-end"
-                    className="transition-transform duration-150 ease-out group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                    className="size-3.5 transition-transform duration-150 ease-out group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
                     aria-hidden="true"
                   />
-                </Button>
+                </a>
               )}
               <Link
                 to={detailPath}

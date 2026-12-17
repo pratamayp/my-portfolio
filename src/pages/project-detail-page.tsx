@@ -58,8 +58,8 @@ export default function ProjectDetailPage() {
             <div className="space-y-6">
               <div className="space-y-3">
                 <div className="bg-muted/70 h-10 w-2/3 rounded-lg md:h-12" />
-                <div className="bg-muted/50 h-5 w-full max-w-2xl rounded" />
-                <div className="bg-muted/50 h-5 w-4/5 max-w-xl rounded" />
+                <div className="bg-muted/50 h-5 w-full rounded" />
+                <div className="bg-muted/50 h-5 w-4/5 rounded" />
               </div>
 
               <div className="border-border/70 grid grid-cols-2 gap-x-6 gap-y-4 border-y py-5 sm:grid-cols-3">
@@ -97,7 +97,7 @@ export default function ProjectDetailPage() {
                 <h1 className="font-heading text-3xl font-bold tracking-tight md:text-5xl">
                   {project.title}
                 </h1>
-                <p className="text-muted-foreground max-w-2xl font-sans text-base leading-relaxed md:text-lg">
+                <p className="text-muted-foreground font-sans text-base leading-relaxed md:text-lg">
                   {project.summary}
                 </p>
               </div>
