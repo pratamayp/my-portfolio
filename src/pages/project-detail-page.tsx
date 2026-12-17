@@ -143,7 +143,7 @@ export default function ProjectDetailPage() {
                   {project.tags.map((tag) => (
                     <li
                       key={tag}
-                      className="bg-secondary/15 text-secondary border-secondary/25 rounded-full border px-3 py-1 font-mono text-xs dark:text-emerald-400"
+                      className="bg-secondary text-secondary-foreground rounded-full px-3 py-1 font-sans text-xs font-medium"
                     >
                       {tag}
                     </li>

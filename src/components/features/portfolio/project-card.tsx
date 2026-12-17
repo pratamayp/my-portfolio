@@ -291,7 +291,7 @@ export function ProjectCard({
               {project.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="bg-secondary/15 text-secondary border-secondary/25 rounded-full border px-2.5 py-0.5 font-mono text-[11px] dark:text-emerald-400"
+                  className="bg-secondary text-secondary-foreground rounded-full px-2.5 py-0.5 font-sans text-[11px] font-medium"
                 >
                   {tag}
                 </li>
