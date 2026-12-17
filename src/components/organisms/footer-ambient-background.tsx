@@ -67,7 +67,7 @@ export function FooterAmbientBackground({
     >
       {/* Background gradient transitioning from transparent at top to solid base at bottom */}
       <div className="via-background/70 to-background absolute inset-0 bg-linear-to-b from-transparent via-50%" />
-      <div className="to-primary/24 dark:to-primary/6 absolute inset-0 bg-linear-to-b from-transparent via-transparent" />
+      <div className="to-primary/15 dark:to-primary/6 absolute inset-0 bg-linear-to-b from-transparent via-transparent" />
 
       <motion.div
         style={
@@ -77,13 +77,13 @@ export function FooterAmbientBackground({
       >
         <WaveLayer
           d="M0 210C220 50 420 20 620 110C820 200 1000 280 1220 140C1420 25 1620 270 1800 210V500H0V210Z"
-          fillClassName="text-primary/26 dark:text-primary/7"
+          fillClassName="text-primary/14 dark:text-primary/7"
           duration={18}
           reducedMotion={reducedMotion}
         />
         <WaveLayer
           d="M0 175C200 275 420 260 620 130C820 10 1040 90 1240 220C1440 310 1620 100 1800 175V500H0V175Z"
-          fillClassName="text-primary/40 dark:text-primary/11"
+          fillClassName="text-primary/24 dark:text-primary/11"
           duration={11}
           reducedMotion={reducedMotion}
         />
