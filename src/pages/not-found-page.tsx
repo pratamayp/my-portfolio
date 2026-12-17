@@ -1,7 +1,6 @@
 import { ArrowLeft, Home } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 
-import { SectionContainer } from '@/components/atoms';
 import { MainLayout } from '@/components/templates';
 import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/lib';
@@ -11,7 +10,7 @@ export default function NotFoundPage() {
 
   return (
     <MainLayout>
-      <SectionContainer className="flex min-h-screen max-w-3xl flex-col items-center justify-center py-20 text-center">
+      <section className="mx-auto flex min-h-screen w-full max-w-3xl flex-col items-center justify-center px-6 py-20 text-center md:px-10">
         <span className="font-heading text-primary text-6xl font-black tracking-tight md:text-8xl">
           404
         </span>
@@ -46,7 +45,7 @@ export default function NotFoundPage() {
             <span>Back</span>
           </Button>
         </div>
-      </SectionContainer>
+      </section>
     </MainLayout>
   );
 }

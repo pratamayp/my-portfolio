@@ -4,7 +4,6 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { ErrorBoundary } from '@/components/organisms';
 import { ROUTES } from '@/lib';
 import HomePage from '@/pages/home-page';
-import NotFoundPage from '@/pages/not-found-page';
 
 import { ScrollManager } from './scroll-manager';
 
@@ -17,6 +16,7 @@ const AnimatedWaveFooterDemo = lazy(
   () => import('@/pages/animated-wave-footer-demo')
 );
 const LogoVariationsDemo = lazy(() => import('@/pages/logo-variations-demo'));
+const NotFoundPage = lazy(() => import('@/pages/not-found-page'));
 
 function RouteFallback() {
   return (
