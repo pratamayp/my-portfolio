@@ -102,15 +102,15 @@ export function ProjectArchiveCard({
             </p>
           </div>
 
-          <div className="flex items-center justify-between gap-3 pt-1">
+          <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
             <ul
               aria-label={`${project.title} technologies`}
-              className="flex min-w-0 flex-1 flex-wrap gap-1.5"
+              className="flex flex-wrap gap-1.5 sm:min-w-0 sm:flex-1"
             >
               {project.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="bg-secondary/15 text-secondary border-secondary/25 rounded-full border px-2.5 py-0.5 font-mono text-[11px] dark:text-emerald-400"
+                  className="bg-secondary text-secondary-foreground rounded-full px-2.5 py-0.5 font-sans text-[11px] font-medium"
                 >
                   {tag}
                 </li>
