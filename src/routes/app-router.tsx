@@ -1,9 +1,9 @@
 import { Suspense, lazy } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 
+import { ErrorBoundary } from '@/components/organisms';
 import { ROUTES } from '@/lib';
 import HomePage from '@/pages/home-page';
-import NotFoundPage from '@/pages/not-found-page';
 
 import { ScrollManager } from './scroll-manager';
 
@@ -16,6 +16,7 @@ const AnimatedWaveFooterDemo = lazy(
   () => import('@/pages/animated-wave-footer-demo')
 );
 const LogoVariationsDemo = lazy(() => import('@/pages/logo-variations-demo'));
+const NotFoundPage = lazy(() => import('@/pages/not-found-page'));
 
 function RouteFallback() {
   return (
@@ -26,29 +27,33 @@ function RouteFallback() {
 }
 
 export function AppRouter() {
+  const { pathname } = useLocation();
+
   return (
-    <Suspense fallback={<RouteFallback />}>
-      <ScrollManager />
-      <Routes>
-        <Route path={ROUTES.HOME} element={<HomePage />} />
-        <Route path={ROUTES.PROJECTS} element={<ProjectsPage />} />
-        <Route path={ROUTES.PROJECT_DETAIL} element={<ProjectDetailPage />} />
-        <Route path={ROUTES.LAB} element={<LabIndexPage />} />
-        <Route path={ROUTES.LAB_ITALIC_SWEEP} element={<ItalicSweepDemo />} />
-        <Route
-          path={ROUTES.LAB_INVERSION_CIRCLE}
-          element={<InversionCircleDemo />}
-        />
-        <Route
-          path={ROUTES.LAB_ANIMATED_WAVE_FOOTER}
-          element={<AnimatedWaveFooterDemo />}
-        />
-        <Route
-          path={ROUTES.LAB_LOGO_VARIATIONS}
-          element={<LogoVariationsDemo />}
-        />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </Suspense>
+    <ErrorBoundary resetKey={pathname}>
+      <Suspense fallback={<RouteFallback />}>
+        <ScrollManager />
+        <Routes>
+          <Route path={ROUTES.HOME} element={<HomePage />} />
+          <Route path={ROUTES.PROJECTS} element={<ProjectsPage />} />
+          <Route path={ROUTES.PROJECT_DETAIL} element={<ProjectDetailPage />} />
+          <Route path={ROUTES.LAB} element={<LabIndexPage />} />
+          <Route path={ROUTES.LAB_ITALIC_SWEEP} element={<ItalicSweepDemo />} />
+          <Route
+            path={ROUTES.LAB_INVERSION_CIRCLE}
+            element={<InversionCircleDemo />}
+          />
+          <Route
+            path={ROUTES.LAB_ANIMATED_WAVE_FOOTER}
+            element={<AnimatedWaveFooterDemo />}
+          />
+          <Route
+            path={ROUTES.LAB_LOGO_VARIATIONS}
+            element={<LogoVariationsDemo />}
+          />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
+    </ErrorBoundary>
   );
 }
