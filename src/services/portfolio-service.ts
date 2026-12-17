@@ -8,7 +8,7 @@ import {
   TECH_STACK_ITEMS,
   WORK_EXPERIENCES,
 } from '@/data';
-import { supabase } from '@/lib';
+import { safeAssetUrl, safeHttpUrl, supabase } from '@/lib';
 import type {
   EmploymentType,
   ExperienceItem,
@@ -48,6 +48,13 @@ export interface PortfolioRepository {
 const PROJECT_SELECT_COLUMNS =
   'id, slug, title, summary, platform, year, role, tags, image_url, gallery_images, repo_url, live_url, featured';
 
+function throwSafeQueryError(userMessage: string, error: unknown): never {
+  if (import.meta.env.DEV) {
+    console.error(userMessage, error);
+  }
+  throw new Error(userMessage);
+}
+
 function mapProjectRow(row: {
   id: string;
   slug: string;
@@ -72,10 +79,12 @@ function mapProjectRow(row: {
     year: row.year ?? undefined,
     role: row.role ?? undefined,
     tags: row.tags,
-    imageUrl: row.image_url ?? undefined,
-    galleryImages: row.gallery_images,
-    repoUrl: row.repo_url ?? undefined,
-    liveUrl: row.live_url ?? undefined,
+    imageUrl: safeAssetUrl(row.image_url),
+    galleryImages: row.gallery_images
+      .map((url) => safeAssetUrl(url))
+      .filter((url): url is string => Boolean(url)),
+    repoUrl: safeHttpUrl(row.repo_url),
+    liveUrl: safeHttpUrl(row.live_url),
     featured: row.featured,
   };
 }
@@ -98,7 +107,7 @@ export const portfolioService: PortfolioRepository = {
       .order('name', { ascending: true });
 
     if (error) {
-      throw new Error(error.message);
+      throwSafeQueryError('Failed to load tech stack.', error);
     }
 
     return data.map((row) => ({
@@ -106,7 +115,7 @@ export const portfolioService: PortfolioRepository = {
       slug: row.slug,
       name: row.name,
       role: row.role,
-      iconUrl: row.icon_url ?? undefined,
+      iconUrl: safeAssetUrl(row.icon_url),
       platforms: row.platforms as TechPlatform[],
       category: row.category as TechCategory,
       featured: row.featured,
@@ -126,7 +135,7 @@ export const portfolioService: PortfolioRepository = {
     const { data, error } = await query;
 
     if (error) {
-      throw new Error(error.message);
+      throwSafeQueryError('Failed to load projects.', error);
     }
 
     return data.map(mapProjectRow);
@@ -139,7 +148,7 @@ export const portfolioService: PortfolioRepository = {
       .maybeSingle();
 
     if (error) {
-      throw new Error(error.message);
+      throwSafeQueryError('Failed to load project.', error);
     }
 
     return data ? mapProjectRow(data) : null;
@@ -154,7 +163,7 @@ export const portfolioService: PortfolioRepository = {
       .order('created_at', { ascending: false });
 
     if (error) {
-      throw new Error(error.message);
+      throwSafeQueryError('Failed to load work experiences.', error);
     }
 
     return data.map((row) => ({
@@ -162,7 +171,7 @@ export const portfolioService: PortfolioRepository = {
       slug: row.slug,
       role: row.role,
       company: row.company,
-      companyUrl: row.company_url ?? undefined,
+      companyUrl: safeHttpUrl(row.company_url),
       location: row.location ?? undefined,
       employmentType: (row.employment_type as EmploymentType) ?? undefined,
       period: row.period,
