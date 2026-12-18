@@ -50,7 +50,7 @@ export function ProjectGallery({
       className={cn('space-y-3', className)}
     >
       <div className="border-border/80 bg-accent/45 dark:bg-accent/25 rounded-3xl border p-1.5 sm:p-2">
-        <div className="border-border/60 bg-muted/40 relative aspect-video w-full overflow-hidden rounded-[1.125rem] border">
+        <div className="border-border/60 bg-muted/40 relative w-full overflow-hidden rounded-[1.125rem] border">
           <AnimatePresence mode="wait" initial={false}>
             <motion.img
               key={activeImage}
@@ -67,7 +67,7 @@ export function ProjectGallery({
                 duration: prefersReducedMotion ? 0 : 0.2,
                 ease: EASE_GLYPH,
               }}
-              className="h-full w-full object-cover"
+              className="block h-auto w-full"
             />
           </AnimatePresence>
 
