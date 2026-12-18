@@ -23,6 +23,7 @@ export {
   type ProjectArchiveCardProps,
 } from './project-archive-card';
 export { ProjectCard, type ProjectCardProps } from './project-card';
+export { ProjectGallery, type ProjectGalleryProps } from './project-gallery';
 export { ProjectImagePlaceholder } from './project-image-placeholder';
 export { TechStackSection } from './tech-stack-section';
 export { WorkExperienceSection } from './work-experience-section';
