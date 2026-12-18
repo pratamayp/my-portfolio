@@ -63,8 +63,8 @@ export default function ProjectsPage() {
                 key={index}
                 className="border-border/60 bg-accent/35 rounded-3xl border p-1.5 sm:p-2"
               >
-                <div className="border-border/50 bg-card/60 grid animate-pulse grid-cols-1 overflow-hidden rounded-[1.125rem] border md:grid-cols-12">
-                  <div className="bg-muted/50 aspect-16/10 w-full md:col-span-5 md:self-center" />
+                <div className="border-border/50 bg-card/60 grid animate-pulse grid-cols-1 overflow-hidden rounded-[1.125rem] border md:min-h-64 md:grid-cols-12">
+                  <div className="bg-muted/50 aspect-16/10 w-full md:col-span-5 md:aspect-auto md:h-full" />
                   <div className="border-border/40 flex flex-col justify-between gap-5 border-t p-5 md:col-span-7 md:border-t-0 md:border-l md:p-7">
                     <div>
                       <div className="bg-muted/70 h-6 w-1/3 rounded" />

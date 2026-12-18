@@ -49,23 +49,25 @@ export function ProjectArchiveCard({
         className
       )}
     >
-      <div className="border-border/60 bg-card text-card-foreground grid grid-cols-1 overflow-hidden rounded-[1.125rem] border shadow-[inset_0_1px_0_oklch(1_0_0/0.55)] md:grid-cols-12 dark:shadow-[inset_0_1px_0_oklch(1_0_0/0.06)]">
+      <div className="border-border/60 bg-card text-card-foreground grid grid-cols-1 overflow-hidden rounded-[1.125rem] border shadow-[inset_0_1px_0_oklch(1_0_0/0.55)] md:min-h-64 md:grid-cols-12 dark:shadow-[inset_0_1px_0_oklch(1_0_0/0.06)]">
         {/* Left: Cover image */}
         <Link
           to={detailPath}
           state={{ from: 'projects' }}
           aria-label={`Open ${project.title} details`}
-          className="bg-muted/40 relative aspect-16/10 w-full overflow-hidden md:col-span-5 md:self-center"
+          className="bg-muted/40 relative aspect-16/10 w-full overflow-hidden md:col-span-5 md:aspect-auto md:h-full"
         >
           {project.imageUrl ? (
             <img
               src={project.imageUrl}
               alt={`${project.title} cover`}
               loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 md:absolute md:inset-0"
             />
           ) : (
-            <ProjectImagePlaceholder />
+            <div className="h-full w-full md:absolute md:inset-0">
+              <ProjectImagePlaceholder />
+            </div>
           )}
 
           {metaParts.length > 0 && (
