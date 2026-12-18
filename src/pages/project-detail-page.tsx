@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 
 import { GitHubIcon, SectionContainer } from '@/components/atoms';
+import { ProjectGallery } from '@/components/features/portfolio';
 import { Footer } from '@/components/organisms';
 import { MainLayout } from '@/components/templates';
 import { Button } from '@/components/ui/button';
@@ -200,45 +201,12 @@ export default function ProjectDetailPage() {
               </div>
             </header>
 
-            {project.imageUrl && (
-              <div className="border-border/80 bg-accent/45 dark:bg-accent/25 rounded-3xl border p-1.5 sm:p-2">
-                <div className="border-border/60 bg-muted/40 overflow-hidden rounded-[1.125rem] border">
-                  <img
-                    src={project.imageUrl}
-                    alt={`${project.title} preview`}
-                    className="aspect-video w-full object-cover"
-                  />
-                </div>
-              </div>
-            )}
-
-            {project.galleryImages && project.galleryImages.length > 0 && (
-              <section
-                aria-label={`${project.title} gallery`}
-                className="space-y-4"
-              >
-                <h2 className="text-muted-foreground font-mono text-xs tracking-wider uppercase">
-                  Gallery
-                </h2>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {project.galleryImages.map((imageUrl, index) => (
-                    <div
-                      key={`${imageUrl}-${index}`}
-                      className="border-border/80 bg-accent/45 dark:bg-accent/25 rounded-2xl border p-1.5"
-                    >
-                      <div className="border-border/60 bg-muted/40 overflow-hidden rounded-xl border">
-                        <img
-                          src={imageUrl}
-                          alt={`${project.title} screenshot ${index + 1}`}
-                          loading="lazy"
-                          className="aspect-video w-full object-cover"
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
+            <ProjectGallery
+              key={project.slug}
+              title={project.title}
+              coverImage={project.imageUrl}
+              galleryImages={project.galleryImages}
+            />
           </article>
         ) : (
           <div className="border-border/70 bg-card rounded-2xl border p-8 text-center">
