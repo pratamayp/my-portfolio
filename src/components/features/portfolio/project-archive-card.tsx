@@ -55,7 +55,7 @@ export function ProjectArchiveCard({
           to={detailPath}
           state={{ from: 'projects' }}
           aria-label={`Open ${project.title} details`}
-          className="bg-muted/40 relative aspect-16/10 w-full overflow-hidden md:col-span-5 md:aspect-auto md:min-h-64"
+          className="bg-muted/40 relative aspect-16/10 w-full overflow-hidden md:col-span-5 md:self-center"
         >
           {project.imageUrl ? (
             <img
