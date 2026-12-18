@@ -99,17 +99,31 @@ export function ProjectGallery({
                 aria-label={`View ${title} image ${index + 1} of ${images.length}`}
                 aria-pressed={isSelected}
                 className={cn(
-                  'bg-muted/40 focus-visible:ring-ring aspect-video w-full cursor-pointer overflow-hidden rounded-xl border transition-all duration-150 focus-visible:ring-2 focus-visible:outline-none',
+                  'group bg-muted/40 focus-visible:ring-ring relative aspect-video w-full cursor-pointer overflow-hidden rounded-xl border transition-[border-color,box-shadow] duration-200 ease-out focus-visible:ring-2 focus-visible:outline-none motion-reduce:transition-none',
                   isSelected
                     ? 'border-primary/80 ring-primary/25 ring-2'
-                    : 'border-border/70 hover:border-border opacity-75 hover:opacity-100'
+                    : 'border-border/70 hover:border-border'
                 )}
               >
                 <img
                   src={imageUrl}
                   alt=""
                   loading="lazy"
-                  className="h-full w-full object-cover"
+                  className={cn(
+                    'h-full w-full object-cover transition-[opacity,filter] duration-200 ease-out motion-reduce:transition-none',
+                    isSelected
+                      ? 'opacity-100 saturate-100'
+                      : 'opacity-70 saturate-75 group-hover:opacity-100 group-hover:saturate-100 group-focus-visible:opacity-100 group-focus-visible:saturate-100'
+                  )}
+                />
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'bg-background/30 pointer-events-none absolute inset-0 transition-opacity duration-200 ease-out motion-reduce:transition-none',
+                    isSelected
+                      ? 'opacity-0'
+                      : 'opacity-100 group-hover:opacity-0 group-focus-visible:opacity-0'
+                  )}
                 />
               </button>
             );
