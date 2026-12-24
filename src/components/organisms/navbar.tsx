@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
-import { BrandLogo } from '@/components/atoms';
+import { BrandLogo, SectionLink } from '@/components/atoms';
 import { ThemeToggle } from '@/components/molecules';
 import { useActiveSection } from '@/hooks';
 import { cn } from '@/lib';
@@ -81,7 +81,7 @@ export function Navbar({
         }
         className="glass-surface border-border/70 bg-card/60 dark:bg-card/50 pointer-events-auto flex w-full max-w-sm items-center justify-between gap-2 rounded-full border px-2 py-1.5 shadow-xs backdrop-blur-md md:w-auto md:max-w-none"
       >
-        <a
+        <SectionLink
           href="#hero"
           aria-label={`${brandName} — Back to top`}
           onClick={() => setMobileOpen(false)}
@@ -93,7 +93,7 @@ export function Navbar({
               {activeLabel}
             </span>
           )}
-        </a>
+        </SectionLink>
 
         <nav
           aria-label="Primary navigation"
@@ -102,7 +102,7 @@ export function Navbar({
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
-              <a
+              <SectionLink
                 key={item.id}
                 href={item.href}
                 aria-current={isActive ? 'location' : undefined}
@@ -126,7 +126,7 @@ export function Navbar({
                     className="bg-primary absolute inset-x-3.5 bottom-0.5 h-0.5 rounded-full"
                   />
                 )}
-              </a>
+              </SectionLink>
             );
           })}
         </nav>
@@ -219,7 +219,7 @@ export function Navbar({
                           }
                     }
                   >
-                    <a
+                    <SectionLink
                       href={item.href}
                       aria-current={isActive ? 'location' : undefined}
                       onClick={() => setMobileOpen(false)}
@@ -231,7 +231,7 @@ export function Navbar({
                       )}
                     >
                       <span>{item.label}</span>
-                    </a>
+                    </SectionLink>
                   </motion.li>
                 );
               })}
