@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useReducedMotion } from 'motion/react';
 
-import { BrandLogo } from '@/components/atoms';
+import { BrandLogo, SectionLink } from '@/components/atoms';
 import { ROUTES } from '@/lib';
 
 import { FooterAmbientBackground } from './footer-ambient-background';
@@ -60,13 +60,13 @@ export function Footer({ ownerName, tagline }: FooterProps) {
               className="text-muted-foreground grid grid-cols-2 gap-x-8 gap-y-2 text-sm"
             >
               {QUICK_LINKS.map((item) => (
-                <a
+                <SectionLink
                   key={item.href}
                   href={item.href}
                   className="hover:text-primary w-fit transition-colors"
                 >
                   {item.label}
-                </a>
+                </SectionLink>
               ))}
               <Link
                 to={ROUTES.LAB}

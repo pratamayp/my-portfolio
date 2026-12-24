@@ -6,3 +6,4 @@ export {
   SectionContainer,
   type SectionContainerProps,
 } from './section-container';
+export { SectionLink, type SectionLinkProps } from './section-link';
