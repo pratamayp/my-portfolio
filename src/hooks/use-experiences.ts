@@ -9,20 +9,28 @@ export interface UseExperiencesResult {
   error: string | null;
 }
 
+let experiencesCache: readonly ExperienceItem[] | null = null;
+
 /**
- * Loads work experience milestones from Supabase with loading and error states.
+ * Loads work experience milestones from Supabase with loading, error, and
+ * in-memory session caching so back-navigation renders without flicker.
  */
 export function useExperiences(): UseExperiencesResult {
-  const [items, setItems] = useState<readonly ExperienceItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [items, setItems] = useState<readonly ExperienceItem[]>(
+    () => experiencesCache ?? []
+  );
+  const [isLoading, setIsLoading] = useState(() => experiencesCache === null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (experiencesCache !== null) return;
+
     let isCancelled = false;
 
     portfolioService
       .getExperiences()
       .then((data) => {
+        experiencesCache = data;
         if (!isCancelled) {
           setItems(data);
           setError(null);

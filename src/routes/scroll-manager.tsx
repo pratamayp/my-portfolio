@@ -44,19 +44,23 @@ export function ScrollManager() {
     if (shouldRestore) {
       const savedY = scrollPositions.get(pathname);
       if (savedY !== undefined) {
-        isRestoringRef.current = true;
-        window.scrollTo({ top: savedY, behavior: 'instant' });
-
-        if (Math.abs(window.scrollY - savedY) <= 1) {
-          isRestoringRef.current = false;
+        if (savedY <= 0) {
+          window.scrollTo({ top: 0, behavior: 'instant' });
           return;
         }
+
+        isRestoringRef.current = true;
+        const prevOverflowAnchor =
+          document.documentElement.style.overflowAnchor;
+        document.documentElement.style.overflowAnchor = 'none';
+        window.scrollTo({ top: savedY, behavior: 'instant' });
 
         let isActive = true;
         const cleanup = () => {
           if (!isActive) return;
           isActive = false;
           isRestoringRef.current = false;
+          document.documentElement.style.overflowAnchor = prevOverflowAnchor;
           resizeObserver.disconnect();
           window.clearTimeout(timeoutId);
           window.removeEventListener('wheel', cleanup);
@@ -68,9 +72,6 @@ export function ScrollManager() {
         const resizeObserver = new ResizeObserver(() => {
           if (!isActive) return;
           window.scrollTo({ top: savedY, behavior: 'instant' });
-          if (Math.abs(window.scrollY - savedY) <= 1) {
-            cleanup();
-          }
         });
         resizeObserver.observe(document.documentElement);
 
