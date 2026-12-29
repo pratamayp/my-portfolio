@@ -19,36 +19,47 @@ export interface UseProjectResult {
   error: string | null;
 }
 
+const projectsCache = new Map<boolean, readonly ProjectItem[]>();
+const projectBySlugCache = new Map<string, ProjectItem | null>();
+
 /**
- * Loads portfolio projects from Supabase with optional featured filtering.
+ * Loads portfolio projects from Supabase with optional featured filtering
+ * and in-memory session caching so back-navigation renders without flicker.
  */
 export function useProjects(options?: UseProjectsOptions): UseProjectsResult {
   const featuredOnly = options?.featuredOnly ?? false;
-  const [items, setItems] = useState<readonly ProjectItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const cachedItems = projectsCache.get(featuredOnly);
+  const [state, setState] = useState<{
+    featuredOnly: boolean;
+    items: readonly ProjectItem[];
+    error: string | null;
+  } | null>(() =>
+    cachedItems !== undefined
+      ? { featuredOnly, items: cachedItems, error: null }
+      : null
+  );
 
   useEffect(() => {
+    if (projectsCache.has(featuredOnly)) return;
+
     let isCancelled = false;
 
     portfolioService
       .getProjects({ featuredOnly })
       .then((data) => {
+        projectsCache.set(featuredOnly, data);
         if (!isCancelled) {
-          setItems(data);
-          setError(null);
+          setState({ featuredOnly, items: data, error: null });
         }
       })
       .catch((err: unknown) => {
         if (!isCancelled) {
-          setError(
-            err instanceof Error ? err.message : 'Failed to load projects.'
-          );
-        }
-      })
-      .finally(() => {
-        if (!isCancelled) {
-          setIsLoading(false);
+          setState({
+            featuredOnly,
+            items: [],
+            error:
+              err instanceof Error ? err.message : 'Failed to load projects.',
+          });
         }
       });
 
@@ -57,27 +68,42 @@ export function useProjects(options?: UseProjectsOptions): UseProjectsResult {
     };
   }, [featuredOnly]);
 
-  return { items, isLoading, error };
+  if (cachedItems !== undefined) {
+    return { items: cachedItems, isLoading: false, error: null };
+  }
+
+  const isResolved = state?.featuredOnly === featuredOnly;
+  return {
+    items: isResolved ? state.items : [],
+    isLoading: !isResolved,
+    error: isResolved ? state.error : null,
+  };
 }
 
 /**
  * Loads a single portfolio project by slug from Supabase.
  */
 export function useProject(slug?: string): UseProjectResult {
+  const cachedProject = slug ? projectBySlugCache.get(slug) : undefined;
   const [state, setState] = useState<{
     slug: string;
     project: ProjectItem | null;
     error: string | null;
-  } | null>(null);
+  } | null>(() =>
+    slug && cachedProject !== undefined
+      ? { slug, project: cachedProject, error: null }
+      : null
+  );
 
   useEffect(() => {
-    if (!slug) return;
+    if (!slug || projectBySlugCache.has(slug)) return;
 
     let isCancelled = false;
 
     portfolioService
       .getProjectBySlug(slug)
       .then((data) => {
+        projectBySlugCache.set(slug, data);
         if (!isCancelled) {
           setState({ slug, project: data, error: null });
         }
@@ -100,6 +126,10 @@ export function useProject(slug?: string): UseProjectResult {
 
   if (!slug) {
     return { project: null, isLoading: false, error: null };
+  }
+
+  if (cachedProject !== undefined) {
+    return { project: cachedProject, isLoading: false, error: null };
   }
 
   const isResolved = state?.slug === slug;

@@ -74,7 +74,7 @@ export function FeaturedProjectsSection() {
                 getBentoSpanClass(index, SKELETON_COUNT)
               )}
             >
-              <div className="border-border/50 bg-card/60 flex min-h-96 animate-pulse flex-col justify-end rounded-[1.125rem] border p-5 md:h-115 md:p-6">
+              <div className="border-border/50 bg-card/60 flex h-112 animate-pulse flex-col justify-end rounded-[1.125rem] border p-5 md:h-115 md:p-6">
                 <div className="bg-muted/70 h-4 w-24 rounded" />
                 <div className="bg-muted/70 mt-3 h-6 w-2/3 rounded" />
                 <div className="bg-muted/50 mt-2.5 h-4 w-full rounded" />

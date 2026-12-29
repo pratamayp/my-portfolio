@@ -9,20 +9,28 @@ export interface UseTechStackResult {
   error: string | null;
 }
 
+let techStackCache: readonly TechStackItem[] | null = null;
+
 /**
- * Loads tech stack items from Supabase with loading and error states.
+ * Loads tech stack items from Supabase with loading, error, and
+ * in-memory session caching so back-navigation renders without flicker.
  */
 export function useTechStack(): UseTechStackResult {
-  const [items, setItems] = useState<readonly TechStackItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [items, setItems] = useState<readonly TechStackItem[]>(
+    () => techStackCache ?? []
+  );
+  const [isLoading, setIsLoading] = useState(() => techStackCache === null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (techStackCache !== null) return;
+
     let isCancelled = false;
 
     portfolioService
       .fetchTechStack()
       .then((data) => {
+        techStackCache = data;
         if (!isCancelled) {
           setItems(data);
           setError(null);
