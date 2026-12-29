@@ -106,7 +106,7 @@ export function HeroSection() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden px-6 py-20 md:px-12"
+      className="relative flex min-h-svh w-full items-center justify-center overflow-hidden px-6 py-20 md:px-12"
     >
       <div
         aria-hidden="true"
