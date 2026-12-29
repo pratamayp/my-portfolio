@@ -95,22 +95,48 @@ export function ContactSection() {
               size="lg"
               onClick={handleCopyEmail}
               aria-live="polite"
-              className="border-border bg-background/80 hover:border-primary/45 hover:bg-accent/60 dark:bg-background/60 dark:hover:bg-accent/50 gap-2 px-5 font-mono text-xs sm:text-sm"
+              className="border-border bg-background/80 hover:border-primary/45 hover:bg-accent/60 dark:bg-background/60 dark:hover:bg-accent/50 px-5 font-mono text-xs sm:text-sm"
             >
-              {copied ? (
-                <>
+              <span className="grid items-center justify-items-center">
+                <motion.span
+                  aria-hidden={copied}
+                  initial={false}
+                  animate={{
+                    opacity: copied ? 0 : 1,
+                    scale: copied ? 0.96 : 1,
+                  }}
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { duration: 0.18, ease: EASE_GLYPH }
+                  }
+                  className="col-start-1 row-start-1 inline-flex items-center gap-2"
+                >
+                  <Copy className="size-4 shrink-0" aria-hidden="true" />
+                  <span>{email}</span>
+                </motion.span>
+
+                <motion.span
+                  aria-hidden={!copied}
+                  initial={false}
+                  animate={{
+                    opacity: copied ? 1 : 0,
+                    scale: copied ? 1 : 0.96,
+                  }}
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { duration: 0.18, ease: EASE_GLYPH }
+                  }
+                  className="col-start-1 row-start-1 inline-flex items-center gap-2"
+                >
                   <Check
                     className="text-success size-4 shrink-0"
                     aria-hidden="true"
                   />
                   <span>Copied!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="size-4 shrink-0" aria-hidden="true" />
-                  <span>{email}</span>
-                </>
-              )}
+                </motion.span>
+              </span>
             </Button>
           </div>
 
