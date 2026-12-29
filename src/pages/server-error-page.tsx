@@ -48,11 +48,6 @@ export default function ServerErrorPage({
         )}
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Button size="lg" className="gap-2 px-5" onClick={handleGoHome}>
-            <Home className="size-4" aria-hidden="true" />
-            <span>Back to Home</span>
-          </Button>
-
           <Button
             variant="outline"
             size="lg"
@@ -61,6 +56,11 @@ export default function ServerErrorPage({
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
             <span>Back</span>
+          </Button>
+
+          <Button size="lg" className="gap-2 px-5" onClick={handleGoHome}>
+            <Home className="size-4" aria-hidden="true" />
+            <span>Back to Home</span>
           </Button>
         </div>
       </div>

@@ -16,7 +16,7 @@ export default function NotFoundPage() {
         </span>
 
         <h1 className="font-heading mt-4 text-2xl font-bold tracking-tight md:text-3xl">
-          Page not <span className="text-primary italic">found.</span>
+          Page <span className="text-primary italic">not found.</span>
         </h1>
 
         <p className="text-muted-foreground mt-4 max-w-lg font-sans text-base leading-relaxed md:text-lg">
@@ -26,16 +26,6 @@ export default function NotFoundPage() {
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Button
-            size="lg"
-            nativeButton={false}
-            className="gap-2 px-5"
-            render={<Link to={ROUTES.HOME} />}
-          >
-            <Home className="size-4" aria-hidden="true" />
-            <span>Back to Home</span>
-          </Button>
-
-          <Button
             variant="outline"
             size="lg"
             className="gap-2 px-5"
@@ -43,6 +33,16 @@ export default function NotFoundPage() {
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
             <span>Back</span>
+          </Button>
+
+          <Button
+            size="lg"
+            nativeButton={false}
+            className="gap-2 px-5"
+            render={<Link to={ROUTES.HOME} />}
+          >
+            <Home className="size-4" aria-hidden="true" />
+            <span>Back to Home</span>
           </Button>
         </div>
       </section>
