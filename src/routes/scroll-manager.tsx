@@ -35,7 +35,15 @@ export function ScrollManager() {
   }, []);
 
   useLayoutEffect(() => {
+    const prevPath = currentPathRef.current;
     currentPathRef.current = pathname;
+
+    // In-page `#section` anchor clicks on the same route fire `popstate` (`POP`)
+    // in browsers; let native `scroll-behavior: smooth` handle them instead of
+    // restoring the previous scroll offset.
+    if (pathname === prevPath && hash) {
+      return;
+    }
 
     const shouldRestore =
       navigationType === 'POP' ||
